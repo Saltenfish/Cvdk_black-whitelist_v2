@@ -32,12 +32,6 @@ window.CD_DATA=window.CD_DATA||{};window.CD_DATA["mathml"]={
    "hint": "加框、加括號、留空白、改顏色大小"
   },
   {
-   "id": "attr",
-   "name": "新增屬性",
-   "accent": 8,
-   "hint": "DOMPurify 3.4.17 起保留的屬性（3.3.3 會被刪掉）。寫在標籤上使用"
-  },
-  {
    "id": "none",
    "name": "已淘汰",
    "accent": 0,
@@ -316,6 +310,28 @@ window.CD_DATA=window.CD_DATA||{};window.CD_DATA["mathml"]={
    "example": "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr></mtable></math>"
   },
   {
+   "tag": "columnalign",
+   "kind": "attr",
+   "status": "allow",
+   "group": "table",
+   "desc": "寫在 <mtable> 上，設定每一欄的水平對齊；用空格分開可以逐欄設定，例如 \"right left\"。Chrome 可能看不出效果（Firefox、Safari 有）",
+   "when": "屬性表、對齊的數值欄",
+   "reason": "",
+   "preview": "<math><mtable columnalign=\"right left\"><mtr><mtd><mi>HP</mi></mtd><mtd><mn>120</mn></mtd></mtr><mtr><mtd><mi>ATK</mi></mtd><mtd><mn>8</mn></mtd></mtr></mtable></math>",
+   "example": "<math><mtable columnalign=\"right left\"><mtr><mtd><mi>HP</mi></mtd><mtd><mn>120</mn></mtd></mtr><mtr><mtd><mi>ATK</mi></mtd><mtd><mn>8</mn></mtd></mtr></mtable></math>"
+  },
+  {
+   "tag": "columnspacing",
+   "kind": "attr",
+   "status": "allow",
+   "group": "table",
+   "desc": "寫在 <mtable> 上，設定欄和欄之間的距離，例如 2em。Chrome 可能看不出效果（Firefox、Safari 有）",
+   "when": "讓矩陣、表格的欄距拉開",
+   "reason": "",
+   "preview": "<math><mtable columnspacing=\"2em\"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math>",
+   "example": "<math><mtable columnspacing=\"2em\"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math>"
+  },
+  {
    "tag": "munder",
    "status": "allow",
    "group": "script",
@@ -344,28 +360,6 @@ window.CD_DATA=window.CD_DATA||{};window.CD_DATA["mathml"]={
    "reason": "",
    "preview": null,
    "example": "<math><mmultiscripts><mi>C</mi><mprescripts/><mn>6</mn><mn>14</mn></mmultiscripts></math>"
-  },
-  {
-   "tag": "columnalign",
-   "kind": "attr",
-   "status": "allow",
-   "group": "attr",
-   "desc": "寫在 <mtable> 上，設定每一欄的水平對齊；用空格分開可以逐欄設定，例如 \"right left\"。Chrome 可能看不出效果（Firefox、Safari 有）",
-   "when": "屬性表、對齊的數值欄",
-   "reason": "",
-   "preview": "<math><mtable columnalign=\"right left\"><mtr><mtd><mi>HP</mi></mtd><mtd><mn>120</mn></mtd></mtr><mtr><mtd><mi>ATK</mi></mtd><mtd><mn>8</mn></mtd></mtr></mtable></math>",
-   "example": "<math><mtable columnalign=\"right left\"><mtr><mtd><mi>HP</mi></mtd><mtd><mn>120</mn></mtd></mtr><mtr><mtd><mi>ATK</mi></mtd><mtd><mn>8</mn></mtd></mtr></mtable></math>"
-  },
-  {
-   "tag": "columnspacing",
-   "kind": "attr",
-   "status": "allow",
-   "group": "attr",
-   "desc": "寫在 <mtable> 上，設定欄和欄之間的距離，例如 2em。Chrome 可能看不出效果（Firefox、Safari 有）",
-   "when": "讓矩陣、表格的欄距拉開",
-   "reason": "",
-   "preview": "<math><mtable columnspacing=\"2em\"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math>",
-   "example": "<math><mtable columnspacing=\"2em\"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math>"
   },
   {
    "tag": "maction",
@@ -582,8 +576,6 @@ window.CD_T=window.CD_T||{};window.CD_T["mathml"]={
  "配 mmultiscripts 用": {"en":"Used with mmultiscripts","ko":"mmultiscripts와 함께 사용","ja":"mmultiscripts と組み合わせて使う"},
  "不顯示": {"en":"Not displayed","ko":"표시 안 됨","ja":"表示されない"},
  "輔助用": {"en":"Helper","ko":"보조용","ja":"補助用"},
- "新增屬性": {"en":"New attributes","ko":"새로 허용된 속성","ja":"新しく使える属性"},
- "DOMPurify 3.4.17 起保留的屬性（3.3.3 會被刪掉）。寫在標籤上使用": {"en":"Attributes kept since DOMPurify 3.4.17 (removed in 3.3.3). Write them on the tag","ko":"DOMPurify 3.4.17부터 유지되는 속성(3.3.3에서는 삭제됨). 태그에 직접 작성","ja":"DOMPurify 3.4.17 から残る属性（3.3.3 では削除）。タグに直接書く"},
  "寫在 <mtable> 上，設定每一欄的水平對齊；用空格分開可以逐欄設定，例如 \"right left\"。Chrome 可能看不出效果（Firefox、Safari 有）": {"en":"On <mtable>, sets the horizontal alignment of each column; separate with spaces to set per column, e.g. \"right left\". May have no effect in Chrome (works in Firefox and Safari)","ko":"<mtable>에 작성, 열마다 가로 정렬 설정; 공백으로 구분해 열별 지정 가능(예: \"right left\"). Chrome에서는 효과가 없을 수 있음(Firefox, Safari는 적용)","ja":"<mtable> に書き、列ごとの横揃えを指定；空白区切りで列ごとに指定（例 \"right left\"）。Chrome では効かないことがある（Firefox・Safari は有効）"},
  "屬性表、對齊的數值欄": {"en":"Stat tables, aligned number columns","ko":"능력치 표, 정렬된 숫자 열","ja":"ステータス表、揃えた数値の列"},
  "寫在 <mtable> 上，設定欄和欄之間的距離，例如 2em。Chrome 可能看不出效果（Firefox、Safari 有）": {"en":"On <mtable>, sets the space between columns, e.g. 2em. May have no effect in Chrome (works in Firefox and Safari)","ko":"<mtable>에 작성, 열 사이 간격 설정(예: 2em). Chrome에서는 효과가 없을 수 있음(Firefox, Safari는 적용)","ja":"<mtable> に書き、列の間隔を指定（例 2em）。Chrome では効かないことがある（Firefox・Safari は有効）"},
