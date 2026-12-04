@@ -51,10 +51,10 @@ function renderFigPage(d, open, close) {
       html += '<div class="grid">';
       items.forEach(function (it) {
         html += '<div class="card bycat" data-status="' + (it.status === 'filter' ? 'filter' : 'allow') + '" data-search="' + CD.esc(it.tag + ' ' + (it.name || '') + ' ' + it.desc + ' ' + it.when) + '">'
-          + '<div class="head"><div class="name">' + CD.esc(open + (it.name || it.tag) + close) + '</div></div>'
+          + '<div class="head"><div class="name">' + CD.esc(it.kind === 'attr' ? (it.name || it.tag) : open + (it.name || it.tag) + close) + '</div></div>'
           + '<div class="desc">' + CD.esc(it.desc) + '</div>'
           + (it.preview ? '<div class="preview fig">' + it.preview + '</div>' : '')
-          + CD.codeBlock(it.example, { tag: it.name || it.tag }) + '</div>';
+          + CD.codeBlock(it.example, it.kind === 'attr' ? { word: it.name || it.tag } : { tag: it.name || it.tag }) + '</div>';
       });
       html += '</div>';
     }

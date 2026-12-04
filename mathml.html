@@ -49,10 +49,10 @@ CD.loadJSON('data/mathml.json').then(function (d) {
       html += '<div class="grid">';
       items.forEach(function (it) {
         html += '<div class="card bycat" data-status="allow" data-search="' + CD.esc(it.tag + ' ' + it.desc + ' ' + it.when) + '">'
-          + '<div class="head"><div class="name">&lt;' + CD.esc(it.tag) + '&gt;</div></div>'
+          + '<div class="head"><div class="name">' + (it.kind === 'attr' ? CD.esc(it.tag) : '&lt;' + CD.esc(it.tag) + '&gt;') + '</div></div>'
           + '<div class="desc">' + CD.esc(it.desc) + '</div>'
           + (it.preview ? '<div class="preview fig">' + it.preview + '</div>' : '')
-          + CD.codeBlock(it.example, { tag: it.tag }) + '</div>';
+          + CD.codeBlock(it.example, it.kind === 'attr' ? { word: it.tag } : { tag: it.tag }) + '</div>';
       });
       html += '</div>';
     }
