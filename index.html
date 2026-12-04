@@ -158,8 +158,8 @@ CD.loadJSON('data/animate.json',true).then(function(d){ var n=0; d.categories.fo
 CD.loadJSON('data/html-tags.json',true).then(function(d){ put('n-tag-both', cnt(d.items,'both')+_t(' 兩邊都能用')); put('n-tag-chat', cnt(d.items,'chat')+_t(' 只有聊天室')); put('n-tag-creator', cnt(d.items,'creator')+_t(' 只有角色介面')); }).catch(function(){});
 Promise.all([CD.loadJSON('data/tailwind.json',true),CD.loadJSON('data/tailwind-hover.json',true).catch(function(){return {items:[]};}),CD.loadJSON('data/tailwind-variants.json',true).catch(function(){return {variants:{}};})]).then(function(r){ var v=0; ['sm','md','lg','xl','max-lg','max-md','max-sm','light','dark','group-hover','active','first-letter'].forEach(function(k){ v+=((r[2].variants||{})[k]||[]).length; }); put('n-tw', (r[0].items.length+r[1].items.length+v)+_t(' 個類別')); }).catch(function(){});
 CD.loadJSON('data/css-props.json',true).then(function(d){ put('n-css-both', cnt(d.items,'both')+_t(' 個屬性')); }).catch(function(){});
-CD.loadJSON('data/svg.json',true).then(function(d){ put('n-svg', d.items.filter(function(i){return i.status!=='deny';}).length+_t(' 個標籤')); }).catch(function(){});
-CD.loadJSON('data/mathml.json',true).then(function(d){ put('n-math', d.items.filter(function(i){return i.status!=='deny';}).length+_t(' 個標籤')); }).catch(function(){});
+CD.loadJSON('data/svg.json',true).then(function(d){ put('n-svg', d.items.filter(function(i){return i.status!=='deny'&&i.kind!=='attr';}).length+_t(' 個標籤')); }).catch(function(){});
+CD.loadJSON('data/mathml.json',true).then(function(d){ put('n-math', d.items.filter(function(i){return i.status!=='deny'&&i.kind!=='attr';}).length+_t(' 個標籤')); }).catch(function(){});
 </script>
 </body>
 </html>

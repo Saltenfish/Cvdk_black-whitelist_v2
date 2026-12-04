@@ -16,6 +16,11 @@
 .preview mark{background:#ffe84d;color:#222}
 /* <dialog open> 預設會浮在整個頁面正中央，預覽時把它關在卡片裡 */
 .preview dialog{position:static;display:block;margin:0;inset:auto;max-width:100%;padding:.4em .7em;border:1px solid var(--card-border);border-radius:6px;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+/* 沒有 open 的 dialog 照瀏覽器預設隱藏；用 button 的 command="show-modal" 打開時，照預設浮在畫面正中央 */
+.preview dialog:not([open]){display:none}
+.preview dialog:modal{position:fixed;inset:0;margin:auto;max-width:min(90vw,420px);padding:1em 1.2em}
+/* 瀏覽器預設的按鈕是淺灰底，網站的 button{color:inherit} 會讓深色主題下的字看不到 */
+.preview button{color:#222}
 .preview{position:relative;overflow:hidden}
 .mdlink{align-self:flex-start;font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid var(--creator-bd);background:var(--creator-bg);color:var(--creator);text-decoration:none}
 .mdlink:hover{text-decoration:underline}

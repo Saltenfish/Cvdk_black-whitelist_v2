@@ -647,3 +647,71 @@ window.CD = (function () {
 
 // 頁面上寫死的中文換成目前語言（在各頁自己的程式之前執行）
 if (window._t && _t.page) _t.page(document.body);
+
+/* ── 更新公告 ──────────────────────────────────────────────
+ * 每次新進入網站（同一個分頁裡換頁不算）跳一次，按「關閉」或 Esc 收起。
+ * 要發新公告：改 NOTICE 的 id 和內容；翻譯寫在下面的 _t.add。 */
+(function () {
+  var NOTICE = {
+    id: '2026-12-04',
+    date: '2026/12/04',
+    intro: 'CaveDuck 聊天室升級到 DOMPurify 3.4.17，新開放 8 個屬性：',
+    items: [
+      { label: 'SVG', href: 'svg.html', text: 'pointer-events、vector-effect、dominant-baseline、text-orientation' },
+      { label: 'MathML', href: 'mathml.html', text: 'columnalign、columnspacing' },
+      { label: 'HTML', href: 'html-tags.html', text: 'command、commandfor' }
+    ]
+  };
+  if (window._t && _t.add) _t.add({
+    '更新內容': { en: 'What’s new', ko: '업데이트 내용', ja: '更新内容' },
+    '關閉': { en: 'Close', ko: '닫기', ja: '閉じる' },
+    'CaveDuck 聊天室升級到 DOMPurify 3.4.17，新開放 8 個屬性：': { en: 'CaveDuck chat now uses DOMPurify 3.4.17, which allows 8 more attributes:', ko: 'CaveDuck 채팅이 DOMPurify 3.4.17로 업그레이드되어 속성 8개가 새로 허용됨:', ja: 'CaveDuck のチャットが DOMPurify 3.4.17 になり、属性が 8 つ使えるようになった：' },
+    'command、commandfor': { en: 'command, commandfor', ko: 'command, commandfor', ja: 'command、commandfor' },
+    'pointer-events、vector-effect、dominant-baseline、text-orientation': { en: 'pointer-events, vector-effect, dominant-baseline, text-orientation', ko: 'pointer-events, vector-effect, dominant-baseline, text-orientation', ja: 'pointer-events、vector-effect、dominant-baseline、text-orientation' },
+    'columnalign、columnspacing': { en: 'columnalign, columnspacing', ko: 'columnalign, columnspacing', ja: 'columnalign、columnspacing' }
+  });
+  var tr = function (s) { return window._t ? _t(s) : s; };
+  var KEY = 'cd-notice';
+  try { if (sessionStorage.getItem(KEY) === NOTICE.id) return; } catch (e) { }
+
+  var css = '.cdn-back{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}'
+    + '.cdn-box{width:100%;max-width:440px;background:var(--card);color:var(--text);border:1px solid var(--card-border);border-radius:14px;box-shadow:var(--shadow);padding:20px 22px 18px}'
+    + '.cdn-hd{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}'
+    + '.cdn-hd h2{margin:0;font-size:18px}'
+    + '.cdn-hd span{font-size:12px;color:var(--text-3)}'
+    + '.cdn-box p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--text-2)}'
+    + '.cdn-box ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}'
+    + '.cdn-box li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55}'
+    + '.cdn-box li a{flex:none;min-width:58px;text-align:center;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--card-border);color:var(--accent-3);text-decoration:none}'
+    + '.cdn-box li a:hover{border-color:var(--accent-3)}'
+    + '.cdn-box li code{font-size:12.5px}'
+    + '.cdn-close{display:block;margin:0 auto;padding:6px 28px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-3);color:var(--text);font-size:14px}'
+    + '.cdn-close:hover{border-color:var(--card-hover)}';
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function show() {
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var back = document.createElement('div');
+    back.className = 'cdn-back';
+    back.innerHTML = '<div class="cdn-box" role="dialog" aria-modal="true" aria-labelledby="cdn-title">'
+      + '<div class="cdn-hd"><h2 id="cdn-title">' + esc(tr('更新內容')) + '</h2><span>' + esc(NOTICE.date) + '</span></div>'
+      + '<p>' + esc(tr(NOTICE.intro)) + '</p><ul>'
+      + NOTICE.items.map(function (it) {
+        return '<li><a href="' + it.href + '">' + esc(tr(it.label)) + '</a><code>' + esc(tr(it.text)) + '</code></li>';
+      }).join('')
+      + '</ul><button type="button" class="cdn-close">' + esc(tr('關閉')) + '</button></div>';
+    document.body.appendChild(back);
+    var btn = back.querySelector('.cdn-close');
+    function close() {
+      try { sessionStorage.setItem(KEY, NOTICE.id); } catch (e) { }
+      document.removeEventListener('keydown', onKey);
+      back.remove();
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    btn.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    back.querySelectorAll('li a').forEach(function (a) { a.addEventListener('click', function () { try { sessionStorage.setItem(KEY, NOTICE.id); } catch (e) { } }); });
+    btn.focus();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+})();

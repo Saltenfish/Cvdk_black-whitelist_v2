@@ -310,6 +310,28 @@ window.CD_DATA=window.CD_DATA||{};window.CD_DATA["mathml"]={
    "example": "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr></mtable></math>"
   },
   {
+   "tag": "columnalign",
+   "kind": "attr",
+   "status": "allow",
+   "group": "table",
+   "desc": "寫在 <mtable> 上，設定每一欄的水平對齊；用空格分開可以逐欄設定，例如 \"right left\"。Chrome 可能看不出效果（Firefox、Safari 有）",
+   "when": "屬性表、對齊的數值欄",
+   "reason": "",
+   "preview": "<math><mtable columnalign=\"right left\"><mtr><mtd><mi>HP</mi></mtd><mtd><mn>120</mn></mtd></mtr><mtr><mtd><mi>ATK</mi></mtd><mtd><mn>8</mn></mtd></mtr></mtable></math>",
+   "example": "<math><mtable columnalign=\"right left\"><mtr><mtd><mi>HP</mi></mtd><mtd><mn>120</mn></mtd></mtr><mtr><mtd><mi>ATK</mi></mtd><mtd><mn>8</mn></mtd></mtr></mtable></math>"
+  },
+  {
+   "tag": "columnspacing",
+   "kind": "attr",
+   "status": "allow",
+   "group": "table",
+   "desc": "寫在 <mtable> 上，設定欄和欄之間的距離，例如 2em。Chrome 可能看不出效果（Firefox、Safari 有）",
+   "when": "讓矩陣、表格的欄距拉開",
+   "reason": "",
+   "preview": "<math><mtable columnspacing=\"2em\"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math>",
+   "example": "<math><mtable columnspacing=\"2em\"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math>"
+  },
+  {
    "tag": "munder",
    "status": "allow",
    "group": "script",
@@ -553,5 +575,9 @@ window.CD_T=window.CD_T||{};window.CD_T["mathml"]={
  "放在 mmultiscripts 裡，後面的小字改放到左邊": {"en":"Goes inside mmultiscripts; small text after it moves to the left","ko":"mmultiscripts 안에 넣음, 뒤에 오는 작은 글자가 왼쪽으로 감","ja":"mmultiscripts の中に入れる。これより後の小さな文字は左側に置かれる"},
  "配 mmultiscripts 用": {"en":"Used with mmultiscripts","ko":"mmultiscripts와 함께 사용","ja":"mmultiscripts と組み合わせて使う"},
  "不顯示": {"en":"Not displayed","ko":"표시 안 됨","ja":"表示されない"},
- "輔助用": {"en":"Helper","ko":"보조용","ja":"補助用"}
+ "輔助用": {"en":"Helper","ko":"보조용","ja":"補助用"},
+ "寫在 <mtable> 上，設定每一欄的水平對齊；用空格分開可以逐欄設定，例如 \"right left\"。Chrome 可能看不出效果（Firefox、Safari 有）": {"en":"On <mtable>, sets the horizontal alignment of each column; separate with spaces to set per column, e.g. \"right left\". May have no effect in Chrome (works in Firefox and Safari)","ko":"<mtable>에 작성, 열마다 가로 정렬 설정; 공백으로 구분해 열별 지정 가능(예: \"right left\"). Chrome에서는 효과가 없을 수 있음(Firefox, Safari는 적용)","ja":"<mtable> に書き、列ごとの横揃えを指定；空白区切りで列ごとに指定（例 \"right left\"）。Chrome では効かないことがある（Firefox・Safari は有効）"},
+ "屬性表、對齊的數值欄": {"en":"Stat tables, aligned number columns","ko":"능력치 표, 정렬된 숫자 열","ja":"ステータス表、揃えた数値の列"},
+ "寫在 <mtable> 上，設定欄和欄之間的距離，例如 2em。Chrome 可能看不出效果（Firefox、Safari 有）": {"en":"On <mtable>, sets the space between columns, e.g. 2em. May have no effect in Chrome (works in Firefox and Safari)","ko":"<mtable>에 작성, 열 사이 간격 설정(예: 2em). Chrome에서는 효과가 없을 수 있음(Firefox, Safari는 적용)","ja":"<mtable> に書き、列の間隔を指定（例 2em）。Chrome では効かないことがある（Firefox・Safari は有効）"},
+ "讓矩陣、表格的欄距拉開": {"en":"Spread out matrix or table columns","ko":"행렬·표의 열 간격 넓히기","ja":"行列や表の列間を広げる"}
 };

@@ -410,6 +410,30 @@ window.CD_DATA=window.CD_DATA||{};window.CD_DATA["svg"]={
    "example": "<svg viewBox=\"0 0 90 45\" width=\"90\" height=\"45\"><rect x=\"5\" y=\"5\" width=\"80\" height=\"35\" fill=\"#e8a040\" rx=\"6\"/></svg>"
   },
   {
+   "tag": "pointer-events",
+   "name": "pointer-events",
+   "kind": "attr",
+   "status": "allow",
+   "group": "shape",
+   "desc": "設定圖形能不能被滑鼠碰到；none 讓上面的裝飾不擋住下面的東西（滑鼠移到紅圈上，跳出的是底下方塊的提示）",
+   "when": "疊在上面的光暈、裝飾、外框",
+   "reason": "",
+   "preview": "<svg viewBox=\"0 0 100 40\" width=\"150\" height=\"60\"><rect width=\"100\" height=\"40\" rx=\"6\" fill=\"#e8a040\"><title>底下的方塊</title></rect><circle cx=\"50\" cy=\"20\" r=\"16\" fill=\"#e05a5a\" opacity=\"0.8\" pointer-events=\"none\"/></svg>",
+   "example": "<svg viewBox=\"0 0 100 40\" width=\"150\" height=\"60\"><rect width=\"100\" height=\"40\" rx=\"6\" fill=\"#e8a040\"><title>底下的方塊</title></rect><circle cx=\"50\" cy=\"20\" r=\"16\" fill=\"#e05a5a\" opacity=\"0.8\" pointer-events=\"none\"/></svg>"
+  },
+  {
+   "tag": "vector-effect",
+   "name": "vector-effect",
+   "kind": "attr",
+   "status": "allow",
+   "group": "shape",
+   "desc": "non-scaling-stroke：圖形放大縮小時，框線粗細不跟著變（左：一般，右：加了 vector-effect）",
+   "when": "會縮放的圖示、圖表的格線",
+   "reason": "",
+   "preview": "<svg viewBox=\"0 0 10 10\" width=\"60\" height=\"60\"><rect x=\"1\" y=\"1\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#e8a040\" stroke-width=\"1\"/></svg> <svg viewBox=\"0 0 10 10\" width=\"60\" height=\"60\"><rect x=\"1\" y=\"1\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#e8a040\" stroke-width=\"1\" vector-effect=\"non-scaling-stroke\"/></svg>",
+   "example": "<svg viewBox=\"0 0 10 10\" width=\"60\" height=\"60\"><rect x=\"1\" y=\"1\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#e8a040\" stroke-width=\"1\"/></svg> <svg viewBox=\"0 0 10 10\" width=\"60\" height=\"60\"><rect x=\"1\" y=\"1\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#e8a040\" stroke-width=\"1\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  },
+  {
    "tag": "stop",
    "name": "stop",
    "status": "allow",
@@ -507,6 +531,30 @@ window.CD_DATA=window.CD_DATA||{};window.CD_DATA["svg"]={
    "reason": "",
    "preview": "<svg viewBox=\"0 0 140 30\" width=\"140\" height=\"30\"><text x=\"5\" y=\"22\" font-size=\"14\"><tspan fill=\"#e8a040\">orange</tspan><tspan fill=\"#f0c14d\" dx=\"4\"> yellow</tspan></text></svg>",
    "example": "<svg viewBox=\"0 0 140 30\" width=\"140\" height=\"30\"><text x=\"5\" y=\"22\" font-size=\"14\"><tspan fill=\"#e8a040\">orange</tspan><tspan fill=\"#f0c14d\" dx=\"4\"> yellow</tspan></text></svg>"
+  },
+  {
+   "tag": "dominant-baseline",
+   "name": "dominant-baseline",
+   "kind": "attr",
+   "status": "allow",
+   "group": "text",
+   "desc": "文字的垂直對齊；central 讓字的中心對準 y 座標，搭配 text-anchor=\"middle\" 就能上下左右置中（虛線是 y=30；左：一般，字坐在線上；右：加了 dominant-baseline，字的中心在線上）",
+   "when": "徽章、圓形按鈕、等級標示",
+   "reason": "",
+   "preview": "<svg viewBox=\"0 0 60 60\" width=\"70\" height=\"70\"><circle cx=\"30\" cy=\"30\" r=\"28\" fill=\"#6c63ff\"/><line x1=\"0\" y1=\"30\" x2=\"60\" y2=\"30\" stroke=\"#fff\" stroke-dasharray=\"2 2\" opacity=\"0.7\"/><text x=\"30\" y=\"30\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\">LV.5</text></svg> <svg viewBox=\"0 0 60 60\" width=\"70\" height=\"70\"><circle cx=\"30\" cy=\"30\" r=\"28\" fill=\"#6c63ff\"/><line x1=\"0\" y1=\"30\" x2=\"60\" y2=\"30\" stroke=\"#fff\" stroke-dasharray=\"2 2\" opacity=\"0.7\"/><text x=\"30\" y=\"30\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#fff\" font-size=\"16\">LV.5</text></svg>",
+   "example": "<svg viewBox=\"0 0 60 60\" width=\"70\" height=\"70\"><circle cx=\"30\" cy=\"30\" r=\"28\" fill=\"#6c63ff\"/><line x1=\"0\" y1=\"30\" x2=\"60\" y2=\"30\" stroke=\"#fff\" stroke-dasharray=\"2 2\" opacity=\"0.7\"/><text x=\"30\" y=\"30\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\">LV.5</text></svg> <svg viewBox=\"0 0 60 60\" width=\"70\" height=\"70\"><circle cx=\"30\" cy=\"30\" r=\"28\" fill=\"#6c63ff\"/><line x1=\"0\" y1=\"30\" x2=\"60\" y2=\"30\" stroke=\"#fff\" stroke-dasharray=\"2 2\" opacity=\"0.7\"/><text x=\"30\" y=\"30\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#fff\" font-size=\"16\">LV.5</text></svg>"
+  },
+  {
+   "tag": "text-orientation",
+   "name": "text-orientation",
+   "kind": "attr",
+   "status": "allow",
+   "group": "text",
+   "desc": "直書時每個字要直立還是側躺；要和 writing-mode=\"vertical-rl\" 一起用。注意：Chrome 不認屬性寫法，寫在 style 裡才有效（左：屬性寫法，Chrome 上英數字仍側躺；右：style=\"text-orientation:upright\"，全部直立）",
+   "when": "直式招牌、直書標題",
+   "reason": "",
+   "preview": "<svg viewBox=\"0 0 30 120\" width=\"30\" height=\"120\"><text x=\"15\" y=\"5\" writing-mode=\"vertical-rl\" text-orientation=\"upright\" font-size=\"14\" fill=\"#e8a040\">ABC123</text></svg> <svg viewBox=\"0 0 30 120\" width=\"30\" height=\"120\"><text x=\"15\" y=\"5\" writing-mode=\"vertical-rl\" style=\"text-orientation:upright\" font-size=\"14\" fill=\"#e8a040\">ABC123</text></svg>",
+   "example": "<svg viewBox=\"0 0 30 120\" width=\"30\" height=\"120\"><text x=\"15\" y=\"5\" writing-mode=\"vertical-rl\" text-orientation=\"upright\" font-size=\"14\" fill=\"#e8a040\">ABC123</text></svg> <svg viewBox=\"0 0 30 120\" width=\"30\" height=\"120\"><text x=\"15\" y=\"5\" writing-mode=\"vertical-rl\" style=\"text-orientation:upright\" font-size=\"14\" fill=\"#e8a040\">ABC123</text></svg>"
   },
   {
    "tag": "view",
@@ -1200,5 +1248,14 @@ window.CD_T=window.CD_T||{};window.CD_T["svg"]={
  "字型": {"en":"Font","ko":"글꼴","ja":"フォント"},
  "安全": {"en":"Security","ko":"보안","ja":"セキュリティ"},
  "草案": {"en":"Draft","ko":"초안","ja":"ドラフト"},
- "無效": {"en":"No effect","ko":"효과 없음","ja":"無効"}
+ "無效": {"en":"No effect","ko":"효과 없음","ja":"無効"},
+ "設定圖形能不能被滑鼠碰到；none 讓上面的裝飾不擋住下面的東西（滑鼠移到紅圈上，跳出的是底下方塊的提示）": {"en":"Whether the shape reacts to the mouse; none lets a decoration stop blocking what is underneath (hover the red circle: the tooltip comes from the box below)","ko":"도형이 마우스에 반응할지 설정; none이면 위의 장식이 아래를 가리지 않음(빨간 원에 마우스를 올리면 아래 상자의 툴팁이 뜸)","ja":"図形がマウスに反応するか；none で上の飾りが下を邪魔しない（赤い円にマウスを乗せると下の四角のツールチップが出る）"},
+ "疊在上面的光暈、裝飾、外框": {"en":"Glows, decorations, frames on top","ko":"위에 겹친 빛, 장식, 테두리","ja":"上に重ねた光・飾り・枠"},
+ "non-scaling-stroke：圖形放大縮小時，框線粗細不跟著變（左：一般，右：加了 vector-effect）": {"en":"non-scaling-stroke: the stroke keeps its width when the shape scales (left: normal, right: with vector-effect)","ko":"non-scaling-stroke: 도형을 확대·축소해도 선 굵기가 그대로(왼쪽: 기본, 오른쪽: vector-effect 적용)","ja":"non-scaling-stroke：拡大縮小しても線の太さが変わらない（左：通常、右：vector-effect あり）"},
+ "會縮放的圖示、圖表的格線": {"en":"Scalable icons, chart grid lines","ko":"크기가 바뀌는 아이콘, 차트 격자선","ja":"拡大縮小するアイコン、グラフの罫線"},
+ "徽章、圓形按鈕、等級標示": {"en":"Badges, round buttons, level labels","ko":"배지, 원형 버튼, 레벨 표시","ja":"バッジ、丸ボタン、レベル表示"},
+ "直式招牌、直書標題": {"en":"Vertical signs, vertical titles","ko":"세로 간판, 세로 제목","ja":"縦の看板、縦書きの見出し"},
+ "底下的方塊": {"en":"Box underneath","ko":"아래 상자","ja":"下の四角"},
+ "文字的垂直對齊；central 讓字的中心對準 y 座標，搭配 text-anchor=\"middle\" 就能上下左右置中（虛線是 y=30；左：一般，字坐在線上；右：加了 dominant-baseline，字的中心在線上）": {"en":"Vertical alignment of text; central puts the middle of the text on y, and with text-anchor=\"middle\" it is centered both ways (dashed line is y=30; left: normal, text sits on the line; right: with dominant-baseline, its middle is on the line)","ko":"글자의 세로 정렬; central이면 글자 중심이 y 좌표에 맞춰지고, text-anchor=\"middle\"과 함께 쓰면 상하좌우 중앙(점선이 y=30; 왼쪽: 기본, 글자가 선 위에 앉음; 오른쪽: dominant-baseline 적용, 글자 중심이 선 위)","ja":"文字の縦位置；central で文字の中心が y 座標に揃い、text-anchor=\"middle\" と合わせて上下左右中央（点線が y=30；左：通常、文字が線の上に乗る；右：dominant-baseline あり、文字の中心が線上）"},
+ "直書時每個字要直立還是側躺；要和 writing-mode=\"vertical-rl\" 一起用。注意：Chrome 不認屬性寫法，寫在 style 裡才有效（左：屬性寫法，Chrome 上英數字仍側躺；右：style=\"text-orientation:upright\"，全部直立）": {"en":"In vertical text, whether each character stands upright or lies sideways; use with writing-mode=\"vertical-rl\". Note: Chrome ignores the attribute form, it only works in style (left: attribute, letters still lie sideways in Chrome; right: style=\"text-orientation:upright\", all upright)","ko":"세로쓰기에서 글자를 세울지 눕힐지; writing-mode=\"vertical-rl\"과 함께 사용. 주의: Chrome은 속성 형태를 인식하지 않아 style에 써야 적용됨(왼쪽: 속성, Chrome에서 영문·숫자가 여전히 누움; 오른쪽: style=\"text-orientation:upright\", 모두 세움)","ja":"縦書きで文字を立てるか寝かせるか；writing-mode=\"vertical-rl\" と一緒に使う。注意：Chrome は属性の書き方を認識せず、style に書いたときだけ効く（左：属性、Chrome では英数字が横倒しのまま；右：style=\"text-orientation:upright\" ですべて直立）"}
 };

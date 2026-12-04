@@ -279,12 +279,16 @@ window.CD_DATA=window.CD_DATA||{};window.CD_DATA["html-tags"]={
    "tag": "button",
    "status": "chat",
    "group": "other",
-   "desc": "按鈕，貼得進去但按了沒反應",
-   "attrs": [],
+   "desc": "按鈕；加上 commandfor（目標的 id）和 command（動作），不寫程式就能打開、關閉 <dialog>（DOMPurify 3.4.17 起才會保留這兩個屬性）",
+   "attrs": [
+    "commandfor",
+    "command",
+    "disabled"
+   ],
    "reason": "表單",
    "md": "",
-   "preview": "<button>點我按鈕</button>　<button disabled>已停用</button>",
-   "example": "<button>點我按鈕</button>　<button disabled>已停用</button>"
+   "preview": "<button commandfor=\"cd-btn-demo\" command=\"show-modal\">查看角色資料</button><dialog id=\"cd-btn-demo\"><p>這是用 command=\"show-modal\" 打開的對話框</p><button commandfor=\"cd-btn-demo\" command=\"close\">關閉</button></dialog>",
+   "example": "<button commandfor=\"cd-btn-demo\" command=\"show-modal\">查看角色資料</button><dialog id=\"cd-btn-demo\"><p>這是用 command=\"show-modal\" 打開的對話框</p><button commandfor=\"cd-btn-demo\" command=\"close\">關閉</button></dialog>"
   },
   {
    "tag": "canvas",
@@ -480,7 +484,7 @@ window.CD_DATA=window.CD_DATA||{};window.CD_DATA["html-tags"]={
    "tag": "dialog",
    "status": "chat",
    "group": "interactive",
-   "desc": "對話框，要加 open 才會顯示",
+   "desc": "對話框，要加 open 才會顯示；也可以用 <button commandfor=\"id\" command=\"show-modal\"> 按一下再打開",
    "attrs": [],
    "reason": "",
    "md": "",
@@ -1914,5 +1918,8 @@ window.CD_T=window.CD_T||{};window.CD_T["html-tags"]={
  "斜體": {"en":"Italic","ko":"기울임꼴","ja":"斜体"},
  "<video controls width=\"160\" height=\"60\"><source src=\"\" type=\"video/mp4\">瀏覽器不支援 video</video>": {"en":"<video controls width=\"160\" height=\"60\"><source src=\"\" type=\"video/mp4\">Browser doesn't support video</video>","ko":"<video controls width=\"160\" height=\"60\"><source src=\"\" type=\"video/mp4\">브라우저가 video를 지원 안 함</video>","ja":"<video controls width=\"160\" height=\"60\"><source src=\"\" type=\"video/mp4\">ブラウザが video に非対応</video>"},
  "告訴瀏覽器「太長的話可以從這裡斷行」，畫面上看不到": {"en":"Tells the browser \"break here if it's too long\"; not visible","ko":"브라우저에 \"너무 길면 여기서 줄바꿈해도 됨\"이라고 알림, 화면에 안 보임","ja":"ブラウザに「長すぎたらここで改行してよい」と伝える。画面には見えない"},
- "superlongword<wbr>thatcan<wbr>bebroken<wbr>here（在 wbr 處視窗不足時換行）": {"en":"superlongword<wbr>thatcan<wbr>bebroken<wbr>here (wraps at wbr when the window is too narrow)","ko":"superlongword<wbr>thatcan<wbr>bebroken<wbr>here (창이 좁으면 wbr 위치에서 줄바꿈)","ja":"superlongword<wbr>thatcan<wbr>bebroken<wbr>here（ウィンドウが狭いと wbr の位置で改行）"}
+ "superlongword<wbr>thatcan<wbr>bebroken<wbr>here（在 wbr 處視窗不足時換行）": {"en":"superlongword<wbr>thatcan<wbr>bebroken<wbr>here (wraps at wbr when the window is too narrow)","ko":"superlongword<wbr>thatcan<wbr>bebroken<wbr>here (창이 좁으면 wbr 위치에서 줄바꿈)","ja":"superlongword<wbr>thatcan<wbr>bebroken<wbr>here（ウィンドウが狭いと wbr の位置で改行）"},
+ "按鈕；加上 commandfor（目標的 id）和 command（動作），不寫程式就能打開、關閉 <dialog>（DOMPurify 3.4.17 起才會保留這兩個屬性）": {"en":"Button; add commandfor (target id) and command (action) to open or close a <dialog> without code (these two attributes are kept only since DOMPurify 3.4.17)","ko":"버튼; commandfor(대상 id)와 command(동작)를 넣으면 코드 없이 <dialog>를 열고 닫을 수 있음(DOMPurify 3.4.17부터 두 속성이 유지됨)","ja":"ボタン；commandfor（対象の id）と command（動作）を付けると、コードなしで <dialog> を開閉できる（この 2 属性は DOMPurify 3.4.17 から残る）"},
+ "<button commandfor=\"cd-btn-demo\" command=\"show-modal\">查看角色資料</button><dialog id=\"cd-btn-demo\"><p>這是用 command=\"show-modal\" 打開的對話框</p><button commandfor=\"cd-btn-demo\" command=\"close\">關閉</button></dialog>": {"en":"<button commandfor=\"cd-btn-demo\" command=\"show-modal\">View profile</button><dialog id=\"cd-btn-demo\"><p>This dialog was opened with command=\"show-modal\"</p><button commandfor=\"cd-btn-demo\" command=\"close\">Close</button></dialog>","ko":"<button commandfor=\"cd-btn-demo\" command=\"show-modal\">캐릭터 정보 보기</button><dialog id=\"cd-btn-demo\"><p>command=\"show-modal\"로 열린 대화 상자</p><button commandfor=\"cd-btn-demo\" command=\"close\">닫기</button></dialog>","ja":"<button commandfor=\"cd-btn-demo\" command=\"show-modal\">キャラ情報を見る</button><dialog id=\"cd-btn-demo\"><p>command=\"show-modal\" で開いたダイアログ</p><button commandfor=\"cd-btn-demo\" command=\"close\">閉じる</button></dialog>"},
+ "對話框，要加 open 才會顯示；也可以用 <button commandfor=\"id\" command=\"show-modal\"> 按一下再打開": {"en":"Dialog box, needs open to show; or open it on click with <button commandfor=\"id\" command=\"show-modal\">","ko":"대화 상자, open을 넣어야 보임; <button commandfor=\"id\" command=\"show-modal\">로 클릭해서 열 수도 있음","ja":"ダイアログ。open で表示；<button commandfor=\"id\" command=\"show-modal\"> でクリックして開くこともできる"}
 };
