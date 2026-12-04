@@ -655,18 +655,18 @@ if (window._t && _t.page) _t.page(document.body);
   var NOTICE = {
     id: '2026-12-04',
     date: '2026/12/04',
-    intro: 'CaveDuck 聊天室升級到 DOMPurify 3.4.17，新開放 8 個屬性（只有聊天室能用）：',
+    intro: 'CaveDuck 聊天室升級到 DOMPurify 3.4.17，新開放 8 個屬性：',
     items: [
       { label: 'SVG', href: 'svg.html', text: 'pointer-events、vector-effect、dominant-baseline、text-orientation' },
       { label: 'MathML', href: 'mathml.html', text: 'columnalign、columnspacing' },
-      { label: 'HTML', href: 'html-tags.html', text: 'command、commandfor（不寫程式就能開關對話框）' }
+      { label: 'HTML', href: 'html-tags.html', text: 'command、commandfor' }
     ]
   };
   if (window._t && _t.add) _t.add({
     '更新內容': { en: 'What’s new', ko: '업데이트 내용', ja: '更新内容' },
     '關閉': { en: 'Close', ko: '닫기', ja: '閉じる' },
-    'CaveDuck 聊天室升級到 DOMPurify 3.4.17，新開放 8 個屬性（只有聊天室能用）：': { en: 'CaveDuck chat now uses DOMPurify 3.4.17, which allows 8 more attributes (chat only):', ko: 'CaveDuck 채팅이 DOMPurify 3.4.17로 업그레이드되어 속성 8개가 새로 허용됨(채팅만):', ja: 'CaveDuck のチャットが DOMPurify 3.4.17 になり、属性が 8 つ使えるようになった（チャットのみ）：' },
-    'command、commandfor（不寫程式就能開關對話框）': { en: 'command, commandfor (open and close a dialog without code)', ko: 'command, commandfor(코드 없이 대화 상자 열고 닫기)', ja: 'command、commandfor（コードなしでダイアログを開閉）' },
+    'CaveDuck 聊天室升級到 DOMPurify 3.4.17，新開放 8 個屬性：': { en: 'CaveDuck chat now uses DOMPurify 3.4.17, which allows 8 more attributes:', ko: 'CaveDuck 채팅이 DOMPurify 3.4.17로 업그레이드되어 속성 8개가 새로 허용됨:', ja: 'CaveDuck のチャットが DOMPurify 3.4.17 になり、属性が 8 つ使えるようになった：' },
+    'command、commandfor': { en: 'command, commandfor', ko: 'command, commandfor', ja: 'command、commandfor' },
     'pointer-events、vector-effect、dominant-baseline、text-orientation': { en: 'pointer-events, vector-effect, dominant-baseline, text-orientation', ko: 'pointer-events, vector-effect, dominant-baseline, text-orientation', ja: 'pointer-events、vector-effect、dominant-baseline、text-orientation' },
     'columnalign、columnspacing': { en: 'columnalign, columnspacing', ko: 'columnalign, columnspacing', ja: 'columnalign、columnspacing' }
   });
