@@ -45,6 +45,7 @@ footer{max-width:1100px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--text-
 @media (max-width:900px){.pick{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.cards{grid-template-columns:1fr}.hero h1{font-size:24px}.hero{padding-top:1.6rem}}
 </style>
+<link rel="stylesheet" href="assets/xmas.css">
 </head>
 <body>
 <header class="top">
@@ -133,18 +134,6 @@ footer{max-width:1100px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--text-
 </div>
 <footer>資料依 CaveDuck 平台的程式和實際貼上測試整理，平台更新後可能變動。</footer>
 
-<script src="data/markdown.js"></script>
-<script src="data/animate.js"></script>
-<script src="data/html-tags.js"></script>
-<script src="data/tailwind.js"></script>
-<script src="data/tailwind-hover.js"></script>
-<script src="data/tailwind-variants.js"></script>
-<script src="data/css-props.js"></script>
-<script src="data/svg.js"></script>
-<script src="data/mathml.js"></script>
-<script src="data/widget.js"></script>
-<script src="data/creator.js"></script>
-<script src="data/creator-media.js"></script>
 <script src="data/changelog.js"></script>
 <script src="assets/app.js"></script>
 <script>
@@ -166,8 +155,8 @@ CD.initTheme();
   });
   var h = location.hash.slice(1); if (ids.indexOf(h) >= 0) open(h); sync();
 })();
-// 各卡片的數量
-(function () {
+// 各卡片的數量：畫面出來以後才載入資料，不擋首頁；載過的資料之後開其他頁會直接用
+function fillCounts() {
   var D = function (k) { return CD.loadJSON('data/' + k + '.json', true); };
   function put(k, n, unit) { document.querySelectorAll('[data-n="' + k + '"]').forEach(function (e) { e.textContent = n + _t(unit); }); }
   function cnt(items, sts) { return items.filter(function (i) { return sts.indexOf(i.status) >= 0; }).length; }
@@ -185,7 +174,16 @@ CD.initTheme();
     var v = 0; ['sm', 'md', 'lg', 'xl', 'max-lg', 'max-md', 'max-sm', 'light', 'dark', 'group-hover', 'active', 'first-letter'].forEach(function (k) { v += ((r[2].variants || {})[k] || []).length; });
     ['char', 'chat', 'widget'].forEach(function (p) { put('tw-' + p, r[0].items.length + r[1].items.length + v, ' 個類別'); });
   });
-})();
+}
+window.addEventListener('load', function () {
+  var left = ['markdown', 'animate', 'html-tags', 'tailwind', 'tailwind-hover', 'tailwind-variants', 'css-props', 'svg', 'mathml', 'widget', 'creator', 'creator-media'], n = left.length;
+  left.forEach(function (k) {
+    var s = document.createElement('script'); s.src = 'data/' + k + '.js';
+    s.onload = s.onerror = function () { if (--n === 0) fillCounts(); };
+    document.body.appendChild(s);
+  });
+});
 </script>
+<script src="assets/xmas.js"></script>
 </body>
 </html>

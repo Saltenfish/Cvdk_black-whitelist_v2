@@ -2,12 +2,16 @@
    要發新公告：在最前面加一筆，id 不能和以前重複；翻譯寫在下面的 _t.add。 */
 window.CD_CHANGELOG = [
   {
-    id: '2026-12-25', date: '2026/12/25',
+    id: '2026-12-25-2', date: '2026/12/25',
+    greet: '聖誕快樂', // 最上面的祝賀，公告會加上聖誕裝飾；不要時刪掉這行
     intro: '分類改成四個位置：先選要寫在哪裡，再看那裡能用什麼。',
     items: [
       { label: '首頁', href: 'index.html', text: '角色介紹、聊天室、小工具、創作者介面' },
       { label: '創作者介面', href: 'creator.html', text: '新增個人簡介和貼文的 HTML 寫法' },
       { label: 'SVG', href: 'svg.html', text: '新增多行 SVG 的貼法' },
+      { label: 'CSS', href: 'css-props.html', text: '載入時間減少一半左右' },
+      { label: 'Tailwind', href: 'tailwind.html', text: '載入時間減少一半左右' },
+      { label: '分類', href: 'css-props.html', text: '點分類會停在正確的位置' },
       { label: '更新紀錄', href: 'changelog.html', text: '每次更新都會記在這裡' }
     ]
   },
@@ -26,6 +30,10 @@ if (window._t && _t.add) _t.add({
   '更新紀錄': { en: 'Changelog', ko: '업데이트 기록', ja: '更新履歴' },
   '更新紀錄 — CaveDuck 白名單': { en: 'Changelog — CaveDuck Allowlist', ko: '업데이트 기록 — CaveDuck 허용 목록', ja: '更新履歴 — CaveDuck 許可リスト' },
   '關閉': { en: 'Close', ko: '닫기', ja: '閉じる' },
+  '聖誕快樂': { en: 'Merry Christmas', ko: '메리 크리스마스', ja: 'メリークリスマス' },
+  '載入時間減少一半左右': { en: 'Load time cut by about half', ko: '로딩 시간이 절반 정도로 감소', ja: '読み込み時間が約半分に' },
+  '分類': { en: 'Categories', ko: '분류', ja: '分類' },
+  '點分類會停在正確的位置': { en: 'Clicking a category now lands in the right place', ko: '분류를 누르면 정확한 위치로 이동', ja: '分類を押すと正しい位置で止まる' },
   '首頁': { en: 'Home', ko: '홈', ja: 'ホーム' },
   '分類改成四個位置：先選要寫在哪裡，再看那裡能用什麼。': { en: 'Now sorted by four places: pick where you’re writing, then see what works there.', ko: '분류를 네 위치로 변경: 어디에 쓸지 먼저 고르고, 거기서 쓸 수 있는 것을 확인.', ja: '分類を 4 つの場所に変更：書く場所を選ぶと、そこで使えるものが見られる。' },
   '角色介紹、聊天室、小工具、創作者介面': { en: 'Character intro, chat, widget, creator page', ko: '캐릭터 소개, 채팅, 위젯, 크리에이터 페이지', ja: 'キャラ紹介、チャット、ウィジェット、クリエイターページ' },

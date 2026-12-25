@@ -165,7 +165,15 @@ window.CD = (function () {
     navEl.querySelectorAll('.cat-btn').forEach(function (b) {
       b.addEventListener('click', function () {
         var t = document.getElementById(b.dataset.target); if (!t) return;
-        t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // 卡片畫出來後高度會變：直接跳過去，連續對準幾次才會停在正確位置
+        var want = parseFloat(getComputedStyle(t).scrollMarginTop) || 0, left = 12, still = 0;
+        (function go() {
+          var off = Math.abs(t.getBoundingClientRect().top - want);
+          still = off < 2 ? still + 1 : 0;
+          if (still > 2 || left-- <= 0) return;
+          t.scrollIntoView({ behavior: 'instant', block: 'start' });
+          requestAnimationFrame(go);
+        })();
       });
     });
     var btns = {};
@@ -660,11 +668,14 @@ window.CD = (function () {
   // 對照清單：依卡片實際寬度決定分幾欄（先直排再換欄），卡片撐滿整排時名稱也跟著排滿
   function fitLists(root) {
     if (window.innerWidth <= 700) return;
-    (root || document).querySelectorAll('.card.lc').forEach(function (card) {
-      var lcr = card.querySelector('.lcr'); if (!lcr) return;
-      var n = lcr.children.length, w = card.clientWidth - 40 - 340;
-      var cols = Math.max(1, Math.floor((w + 8) / 178)), R = Math.max(1, Math.ceil(n / cols));
-      card.style.setProperty('--lcr', R);
+    // 先全部量完再一起寫：邊量邊寫會讓瀏覽器每張卡都重新排版一次
+    [].map.call((root || document).querySelectorAll('.card.lc'), function (card) {
+      var lcr = card.querySelector('.lcr');
+      return lcr && [card, lcr.children.length, card.clientWidth - 40 - 340];
+    }).forEach(function (x) {
+      if (!x) return;
+      var cols = Math.max(1, Math.floor((x[2] + 8) / 178));
+      x[0].style.setProperty('--lcr', Math.max(1, Math.ceil(x[1] / cols)));
     });
   }
   window.addEventListener('resize', function () { clearTimeout(fitLists.t); fitLists.t = setTimeout(function () { fitLists(); }, 150); });
@@ -698,11 +709,22 @@ window.CD = (function () {
     else { el.classList.add('nt'); el.classList.remove('go'); void el.offsetWidth; el.classList.remove('nt'); void el.offsetWidth; requestAnimationFrame(function () { el.classList.add('go'); }); }
   }
   /* 程式碼框太長時，自動捲到標色的那一行，一打開就看得到重點 */
-  function focusKeys(root) {
-    (root || document).querySelectorAll('.codebox .code').forEach(function (c) {
+  function focusBoxes(list) {
+    // 先全部量完再一起捲
+    [].map.call(list, function (c) {
       var k = c.querySelector('.k'); if (!k || !c.clientHeight) return;
-      if (k.offsetTop + k.offsetHeight > c.scrollTop + c.clientHeight) c.scrollTop = Math.max(0, k.offsetTop - 18);
-    });
+      if (k.offsetTop + k.offsetHeight > c.scrollTop + c.clientHeight) return [c, Math.max(0, k.offsetTop - 18)];
+    }).forEach(function (x) { if (x) x[0].scrollTop = x[1]; });
+  }
+  function focusKeys(root) {
+    if (root || !window.IntersectionObserver) return focusBoxes((root || document).querySelectorAll('.codebox .code'));
+    // 整頁：卡片快進入畫面時才處理，不要一次排版幾百張
+    var io = new IntersectionObserver(function (es) {
+      var boxes = [];
+      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); boxes.push.apply(boxes, e.target.querySelectorAll('.code')); } });
+      if (boxes.length) requestAnimationFrame(function () { focusBoxes(boxes); });
+    }, { rootMargin: '400px 0px' });
+    document.querySelectorAll('.codebox').forEach(function (c) { io.observe(c); });
   }
   function initMotion() {
     fitLists();
@@ -726,18 +748,22 @@ window.CD = (function () {
 if (window._t && _t.page) _t.page(document.body);
 
 /* ── 更新公告 ──────────────────────────────────────────────
- * 內容讀 data/changelog.js 的第一筆。每個瀏覽器只跳一次，之後不再跳，直到下一筆新的。 */
+ * 內容讀 data/changelog.js，列出還沒看過的。每個瀏覽器只跳一次，之後不再跳，直到下一筆新的。 */
 (function () {
-  var NOTICE = (window.CD_CHANGELOG || [])[0], KEY = 'cd-notice';
+  var LOG = window.CD_CHANGELOG || [], NOTICE = LOG[0], KEY = 'cd-notice', seen = null;
   if (!NOTICE) return;
   try {
-    if (localStorage.getItem(KEY) === NOTICE.id) return;
+    seen = localStorage.getItem(KEY);
+    if (seen === NOTICE.id) return;
     localStorage.setItem(KEY, NOTICE.id);
   } catch (e) { }
+  // 還沒看過的都列出來；第一次來只列最新那天的
+  var at = LOG.map(function (n) { return n.id; }).indexOf(seen);
+  var NEWS = LOG.filter(function (n, i) { return at < 0 ? n.date === NOTICE.date : i < at; });
   if (document.body.getAttribute('data-page') === 'changelog') return;
   var tr = function (s) { return window._t ? _t(s) : s; };
   var css = '.cdn-back{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}'
-    + '.cdn-box{width:100%;max-width:440px;background:var(--card);color:var(--text);border:1px solid var(--card-border);border-radius:14px;box-shadow:var(--shadow);padding:20px 22px 18px}'
+    + '.cdn-box{width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);color:var(--text);border:1px solid var(--card-border);border-radius:14px;box-shadow:var(--shadow);padding:20px 22px 18px}'
     + '.cdn-hd{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}'
     + '.cdn-hd h2{margin:0;font-size:18px}'
     + '.cdn-hd span{font-size:12px;color:var(--text-3)}'
@@ -754,14 +780,20 @@ if (window._t && _t.page) _t.page(document.body);
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var back = document.createElement('div');
   back.className = 'cdn-back';
-  back.innerHTML = '<div class="cdn-box" role="dialog" aria-modal="true" aria-labelledby="cdn-title">'
+  back.innerHTML = '<div class="cdn-box' + (NOTICE.greet ? ' xmas' : '') + '" role="dialog" aria-modal="true" aria-labelledby="cdn-title">'
+    + (NOTICE.greet ? '<div class="x-lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="cdn-greet">' + esc(tr(NOTICE.greet)) + '</div>' : '')
     + '<div class="cdn-hd"><h2 id="cdn-title">' + esc(tr('更新內容')) + '</h2><span>' + esc(NOTICE.date) + '</span></div>'
-    + '<p>' + esc(tr(NOTICE.intro)) + '</p><ul>'
-    + NOTICE.items.map(function (it) {
-      var g = it.code ? 'code' : 'span';
-      return '<li><a href="' + it.href + '">' + esc(tr(it.label)) + '</a><' + g + '>' + esc(tr(it.text)) + '</' + g + '></li>';
+    + NEWS.map(function (n) {
+      return '<p>' + esc(tr(n.intro)) + '</p><ul>' + n.items.map(function (it) {
+        var g = it.code ? 'code' : 'span';
+        return '<li><a href="' + it.href + '">' + esc(tr(it.label)) + '</a><' + g + '>' + esc(tr(it.text)) + '</' + g + '></li>';
+      }).join('') + '</ul>';
     }).join('')
-    + '</ul><button type="button" class="cdn-close">' + esc(tr('關閉')) + '</button></div>';
+    + '<button type="button" class="cdn-close">' + esc(tr('關閉')) + '</button></div>';
+  // 祝賀的裝飾樣式在 xmas.css，首頁以外的頁面跳公告時才載入
+  if (NOTICE.greet && !document.querySelector('link[href="assets/xmas.css"]')) {
+    var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'assets/xmas.css'; document.head.appendChild(lk);
+  }
   document.body.appendChild(back);
   function close() { document.removeEventListener('keydown', onKey); back.remove(); }
   function onKey(e) { if (e.key === 'Escape') close(); }
