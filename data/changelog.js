@@ -2,6 +2,15 @@
    要發新公告：在最前面加一筆，id 不能和以前重複；翻譯寫在下面的 _t.add。 */
 window.CD_CHANGELOG = [
   {
+    id: '2026-12-25-2', date: '2026/12/25',
+    intro: '首頁加上聖誕裝飾，深色和淺色各有不同樣子。',
+    items: [
+      { label: '首頁', href: 'index.html', text: '燈串、雪花、積雪、冬青' },
+      { label: 'CSS', href: 'css-props.html', text: '頁面載入變快' },
+      { label: 'Tailwind', href: 'tailwind.html', text: '頁面載入變快' }
+    ]
+  },
+  {
     id: '2026-12-25', date: '2026/12/25',
     intro: '分類改成四個位置：先選要寫在哪裡，再看那裡能用什麼。',
     items: [
@@ -26,6 +35,9 @@ if (window._t && _t.add) _t.add({
   '更新紀錄': { en: 'Changelog', ko: '업데이트 기록', ja: '更新履歴' },
   '更新紀錄 — CaveDuck 白名單': { en: 'Changelog — CaveDuck Allowlist', ko: '업데이트 기록 — CaveDuck 허용 목록', ja: '更新履歴 — CaveDuck 許可リスト' },
   '關閉': { en: 'Close', ko: '닫기', ja: '閉じる' },
+  '首頁加上聖誕裝飾，深色和淺色各有不同樣子。': { en: 'Christmas decorations on the home page, different in dark and light mode.', ko: '홈에 크리스마스 장식 추가, 다크와 라이트 모드가 서로 다름.', ja: 'ホームにクリスマスの飾りを追加。ダークとライトで違う見た目。' },
+  '燈串、雪花、積雪、冬青': { en: 'String lights, snowflakes, snow, holly', ko: '전구 장식, 눈송이, 쌓인 눈, 호랑가시나무', ja: 'イルミネーション、雪の結晶、積もった雪、ヒイラギ' },
+  '頁面載入變快': { en: 'Pages load faster', ko: '페이지 로딩이 빨라짐', ja: 'ページの読み込みが速くなった' },
   '首頁': { en: 'Home', ko: '홈', ja: 'ホーム' },
   '分類改成四個位置：先選要寫在哪裡，再看那裡能用什麼。': { en: 'Now sorted by four places: pick where you’re writing, then see what works there.', ko: '분류를 네 위치로 변경: 어디에 쓸지 먼저 고르고, 거기서 쓸 수 있는 것을 확인.', ja: '分類を 4 つの場所に変更：書く場所を選ぶと、そこで使えるものが見られる。' },
   '角色介紹、聊天室、小工具、創作者介面': { en: 'Character intro, chat, widget, creator page', ko: '캐릭터 소개, 채팅, 위젯, 크리에이터 페이지', ja: 'キャラ紹介、チャット、ウィジェット、クリエイターページ' },
