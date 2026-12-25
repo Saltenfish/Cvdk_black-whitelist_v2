@@ -71,13 +71,13 @@ window.CD_DATA=window.CD_DATA||{};window.CD_DATA["svg"]={
   {
    "tag": "a",
    "name": "a",
-   "status": "allow",
-   "group": "struct",
-   "desc": "讓 SVG 裡的圖形可以點擊開連結",
-   "when": "可點的圖示按鈕",
-   "reason": "",
-   "preview": "<svg viewBox=\"0 0 120 30\" width=\"120\" height=\"30\"><text x=\"5\" y=\"22\" fill=\"#e8a040\" font-size=\"13\" font-family=\"monospace\" text-decoration=\"underline\">連結文字 link</text></svg>",
-   "example": "<svg viewBox=\"0 0 120 30\" width=\"120\" height=\"30\"><text x=\"5\" y=\"22\" fill=\"#e8a040\" font-size=\"13\" font-family=\"monospace\" text-decoration=\"underline\">連結文字 link</text></svg>"
+   "status": "deny",
+   "group": "none",
+   "desc": "link (blocked)",
+   "when": "",
+   "reason": "安全",
+   "preview": "",
+   "example": "<a></a>"
   },
   {
    "tag": "altglyph",
@@ -447,13 +447,13 @@ window.CD_DATA=window.CD_DATA||{};window.CD_DATA["svg"]={
   {
    "tag": "style",
    "name": "style",
-   "status": "allow",
-   "group": "struct",
-   "desc": "在 SVG 裡寫 CSS 樣式（只影響這張圖）",
-   "when": "統一設定整張圖的顏色",
-   "reason": "",
-   "preview": "<svg viewBox=\"0 0 130 35\" width=\"130\" height=\"35\"><text x=\"5\" y=\"22\" fill=\"#e8a040\" font-size=\"11\" font-family=\"monospace\">&lt;style&gt;.cls{}&lt;/style&gt;</text></svg>",
-   "example": "<svg viewBox=\"0 0 130 35\" width=\"130\" height=\"35\"><text x=\"5\" y=\"22\" fill=\"#e8a040\" font-size=\"11\" font-family=\"monospace\">&lt;style&gt;.cls{}&lt;/style&gt;</text></svg>"
+   "status": "deny",
+   "group": "none",
+   "desc": "CSS style (blocked)",
+   "when": "",
+   "reason": "安全",
+   "preview": "",
+   "example": "<style></style>"
   },
   {
    "tag": "switch",
