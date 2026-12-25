@@ -8,7 +8,8 @@
 <style>
 .log{max-width:760px;margin:0 auto;padding:1.4rem 1.2rem 4rem;display:grid;gap:1rem}
 .log article{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:1rem 1.2rem}
-.log h2{font-size:16px;font-weight:700}
+.log h2{font-size:16px;font-weight:700;display:flex;gap:.7rem;align-items:baseline;flex-wrap:wrap}
+.log .greet{font-size:14px;color:var(--accent-5)}
 .log p{font-size:14px;color:var(--text-2);margin:.35rem 0 .7rem;line-height:1.6}
 .log ul{list-style:none;padding:0;display:grid;gap:.5rem}
 .log li{display:flex;gap:.7rem;align-items:flex-start;font-size:13.5px;line-height:1.55}
@@ -29,7 +30,7 @@
 <script>
 CD.initTheme();
 document.getElementById('log').innerHTML = CD_CHANGELOG.map(function (n) {
-  return '<article><h2>' + CD.esc(n.date) + '</h2><p>' + CD.esc(_t(n.intro)) + '</p><ul>' + n.items.map(function (i) {
+  return '<article><h2>' + CD.esc(n.date) + (n.greet ? '<span class="greet">' + CD.esc(_t(n.greet)) + '</span>' : '') + '</h2><p>' + CD.esc(_t(n.intro)) + '</p><ul>' + n.items.map(function (i) {
     var g = i.code ? 'code' : 'span';
     return '<li><a href="' + i.href + '">' + CD.esc(_t(i.label)) + '</a><' + g + '>' + CD.esc(_t(i.text)) + '</' + g + '></li>';
   }).join('') + '</ul></article>';
