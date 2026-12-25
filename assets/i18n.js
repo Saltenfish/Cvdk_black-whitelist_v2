@@ -438,7 +438,7 @@ _t.add({
 "圖片與影片 — CaveDuck 白名單": {"en": "Images and video — CaveDuck Allowlist", "ko": "이미지와 동영상 — CaveDuck 허용 목록", "ja": "画像と動画 — CaveDuck 許可リスト"},
 "圖片與影片": {"en": "Images and video", "ko": "이미지와 동영상", "ja": "画像と動画"},
 "搜尋標籤或說明，例如「圖片」「表格」「url」": {"en": "Search tags or descriptions, e.g. image, table, url", "ko": "태그나 설명 검색, 예: 이미지, 표, url", "ja": "タグや説明を検索。例：画像、表、url"},
-"搜尋做法，例如「頭像」「背景」「滑動」": {"en": "Search, e.g. avatar, background, swipe", "ko": "검색, 예: 프로필, 배경, 스크롤", "ja": "検索。例：アイコン、背景、スクロール"},
+"搜尋標籤或說明，例如「img」「頭像」「背景」": {"en": "Search tags or descriptions, e.g. img, avatar, background", "ko": "태그나 설명 검색, 예: img, 프로필, 배경", "ja": "タグや説明を検索。例：img、アイコン、背景"},
 "寫在個人簡介或貼文的 HTML 分頁。": {"en": "Write this in the HTML tab of your profile or a post.", "ko": "프로필 소개나 게시글의 HTML 탭에 작성.", "ja": "自己紹介か投稿の HTML タブに書く。"},
 "個人簡介上限 10,000 字；貼文標題上限 100 字，內容上限 2,000 字。": {"en": "Profile: up to 10,000 characters. Posts: 100 for the title, 2,000 for the body.", "ko": "프로필 소개는 최대 10,000자; 게시글은 제목 100자, 내용 2,000자.", "ja": "自己紹介は 10,000 字まで。投稿はタイトル 100 字、本文 2,000 字まで。"},
 "圖片用 <code>&lt;img&gt;</code> 放，背景圖也是。把「圖片網址」換成自己的圖片連結。": {"en": "Use <code>&lt;img&gt;</code> for pictures, backgrounds included. Replace “image URL” with your own link.", "ko": "이미지는 배경까지 모두 <code>&lt;img&gt;</code>로. \"이미지 주소\"를 자신의 링크로 바꾸기.", "ja": "画像は背景も含めて <code>&lt;img&gt;</code> で置く。「画像の URL」を自分のリンクに変える。"},

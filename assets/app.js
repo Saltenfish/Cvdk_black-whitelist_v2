@@ -261,16 +261,16 @@ window.CD = (function () {
     var html = '', sections = [];
     d.groups.forEach(function (g) {
       var list = d.tags.filter(function (t) { return t.g === g.id; }); if (!list.length) return;
-      var n = list.reduce(function (s, t) { return s + (t.tags.length || 1); }, 0);
+      var n = d.byCard ? list.length : list.reduce(function (s, t) { return s + t.tags.length; }, 0);
       sections.push({ id: g.id, name: g.name, count: n, accent: g.accent });
       html += '<section class="cat" id="cat-' + g.id + '" style="--c:var(--accent-' + g.accent + ')"><h2>' + esc(g.name) + '<span class="n">' + n + '</span></h2><div class="grid">';
       list.forEach(function (t) {
         var pv = t.pv != null ? t.pv : t.ex;
-        html += '<div class="card bycat" data-status="both" data-search="' + esc(t.tags.join(' ') + ' ' + (t.name || '') + ' ' + t.desc) + '">'
-          + '<div class="head">' + (t.name ? '<div class="name">' + esc(t.name) + '</div>' : '<div class="tagnames">' + t.tags.map(function (x) { return '<code>&lt;' + x + '&gt;</code>'; }).join('') + '</div>') + '</div>'
+        html += '<div class="card bycat" data-status="both" data-search="' + esc(t.tags.concat(t.props || []).join(' ') + ' ' + t.desc) + '">'
+          + '<div class="head"><div class="tagnames">' + t.tags.map(function (x) { return '<code>&lt;' + x + '&gt;</code>'; }).join('') + (t.props || []).map(function (x) { return '<code>' + x + '</code>'; }).join('') + '</div></div>'
           + '<div class="desc">' + esc(t.desc) + '</div>'
           + (pv ? '<div class="preview wpv">' + pv.split('@IMG').join(IMG) + '</div>' : '')
-          + codeBlock(t.ex, t.tags.length ? { tag: t.tags } : null) + '</div>';
+          + codeBlock(t.ex, t.props && t.props.length ? { word: t.props } : { tag: t.tags }) + '</div>';
       });
       html += '</div></section>';
     });
