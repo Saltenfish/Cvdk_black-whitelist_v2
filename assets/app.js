@@ -171,7 +171,7 @@ window.CD = (function () {
           var off = Math.abs(t.getBoundingClientRect().top - want);
           still = off < 2 ? still + 1 : 0;
           if (still > 2 || left-- <= 0) return;
-          t.scrollIntoView({ behavior: 'auto', block: 'start' });
+          t.scrollIntoView({ behavior: 'instant', block: 'start' });
           requestAnimationFrame(go);
         })();
       });
