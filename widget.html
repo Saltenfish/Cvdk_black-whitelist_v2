@@ -31,10 +31,10 @@
 .note code{font-size:12px}
 </style>
 </head>
-<body>
+<body data-at="widget">
 <header class="top">
   <a class="back" href="index.html">← 回首頁</a>
-  <h1><span class="ico">🧩</span> 小工具</h1>
+  <h1><span class="ico">🏷️</span> HTML 標籤</h1>
   <button class="theme-btn" id="themeToggle" aria-label="切換主題"></button>
 </header>
 <div class="tools">
@@ -52,50 +52,16 @@
 <main class="main" id="main"><div class="empty">載入中…</div></main>
 
 <script src="data/widget.js"></script>
+<script src="data/changelog.js"></script>
 <script src="assets/app.js"></script>
 <script>
 CD.initTheme();
 CD.loadJSON('data/widget.json').then(function (d) {
-  var html = '', sections = [];
-  // 可以用的標籤
-  d.groups.forEach(function (g) {
-    var list = d.tags.filter(function (t) { return t.g === g.id; }); if (!list.length) return;
-    var n = list.reduce(function (s, t) { return s + t.tags.length; }, 0);
-    sections.push({ id: g.id, name: g.name, count: n, accent: g.accent });
-    html += '<section class="cat" id="cat-' + g.id + '" style="--c:var(--accent-' + g.accent + ')"><h2>' + CD.esc(g.name) + '<span class="n">' + n + '</span></h2><div class="grid">';
-    list.forEach(function (t) {
-      html += '<div class="card bycat" data-status="both" data-search="' + CD.esc(t.tags.join(' ') + ' ' + t.desc) + '">'
-        + '<div class="head"><div class="tagnames">' + t.tags.map(function (x) { return '<code>&lt;' + x + '&gt;</code>'; }).join('') + '</div></div>'
-        + '<div class="desc">' + CD.esc(t.desc) + '</div>'
-        + '<div class="preview wpv">' + t.ex + '</div>'
-        + CD.codeBlock(t.ex.replace(/\n/g, '\n'), { tag: t.tags }) + '</div>';
-    });
-    html += '</div></section>';
-  });
-  // 可以用的屬性
-  sections.push({ id: 'attrs', name: _t('可以用的屬性'), count: d.attrs.length, accent: 3 });
-  html += _t('<section class="cat" id="cat-attrs" style="--c:var(--accent-3)"><h2>可以用的屬性<span class="n">') + d.attrs.length + _t('</span><span class="sub">其他屬性全部刪掉</span></h2><div class="grid">');
-  d.attrs.forEach(function (a) {
-    html += '<div class="card bycat" data-status="both" data-search="' + CD.esc(a.name + ' ' + a.desc) + '">'
-      + '<div class="head"><div class="tagnames"><code>' + a.name + '</code></div></div>'
-      + '<div class="desc">' + CD.esc(a.desc) + '</div>'
-      + '<div class="links">' + a.links.map(function (l) { return '<a href="' + l[1] + '">' + CD.esc(l[0]) + ' →</a>'; }).join('') + '</div>'
-      + CD.codeBlock(a.ex, { word: a.name }) + '</div>';
-  });
-  html += '</div></section>';
-  // 會被刪掉的
-  var nb = d.blockedTags.length + d.blockedAttrs.length + d.blockedCss.length;
-  sections.push({ id: 'none', name: _t('會被刪掉的'), count: nb, color: 'var(--no)' });
-  html += _t('<section class="cat" id="cat-none" data-status="none" style="--c:var(--no)"><h2>會被刪掉的<span class="n">') + nb + _t('</span><span class="sub">寫了會整個被刪掉</span></h2>')
-    + _t('<div class="subh">標籤（不在上面清單裡的都會刪，這裡列常見的）</div>') + CD.chipList(d.blockedTags.map(function (x) { return { n: '<' + x[0] + '>', r: x[1] }; }), 'n', 'r')
-    + _t('<div class="subh">屬性（class、style 以外全部刪掉，這裡列常見的）</div>') + CD.chipList(d.blockedAttrs.map(function (x) { return { n: x[0], r: x[1] }; }), 'n', 'r')
-    + _t('<div class="subh">style 裡會被刪掉的寫法</div>') + CD.chipList(d.blockedCss.map(function (x) { return { n: x[0], r: x[1] }; }), 'n', 'r')
-    + '</section>';
-  html += _t('<div class="empty hidden" id="emptyMsg">沒有符合的項目</div>');
-  document.getElementById('main').innerHTML = html;
-  CD.buildCatNav(document.getElementById('catnav'), sections);
-  CD.bindSearch(document.getElementById('q'));
-  CD.apply();
+  CD.tagPage(d, [
+    _t('<div class="subh">標籤（不在上面清單裡的都會刪，這裡列常見的）</div>'),
+    _t('<div class="subh">屬性（class、style 以外全部刪掉，這裡列常見的）</div>'),
+    _t('<div class="subh">style 裡會被刪掉的寫法</div>')
+  ]);
 });
 </script>
 </body>

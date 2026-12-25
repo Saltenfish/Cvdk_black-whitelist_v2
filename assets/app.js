@@ -6,6 +6,28 @@ window.CD = (function () {
   var STATUS_NAME = { both: _t('兩邊都能用'), chat: _t('只有聊天室'), creator: _t('只有角色介面'), none: _t('不支援'), allow: _t('聊天室可用'), filter: _t('濾鏡元素'), unverified: _t('角色介面待確認') };
   var STATUS_ICON = { both: '✓', chat: '◐', creator: '◑', none: '✗', unverified: '?' };
 
+  /* 位置：網址 ?at=char｜chat｜widget｜creator，或 <body data-at="…">。有指定就只列那裡能用的 */
+  var PLACES = { char: _t('角色介紹'), chat: _t('聊天室'), widget: _t('小工具'), creator: _t('創作者介面') };
+  var am = /[?&]at=(char|chat|widget|creator)\b/.exec(location.search);
+  var AT = am ? am[1] : (document.body.getAttribute('data-at') || '');
+  function initPlace() {
+    var back = document.querySelector('.top .back'), h1 = document.querySelector('.top h1');
+    if (!AT || !back || !h1) return;
+    back.setAttribute('href', 'index.html#' + AT);
+    var s = document.createElement('span'); s.className = 'place'; s.textContent = PLACES[AT]; h1.appendChild(s);
+    // 站內連結帶著位置走
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      var m = /^(html-tags|markdown|css-props|tailwind|animate)\.html(#.*)?$/.exec(a.getAttribute('href'));
+      if (m) a.setAttribute('href', m[1] + '.html?at=' + AT + (m[2] || ''));
+    }, true);
+  }
+  /* 有指定位置時，把說明列換成那個位置的說明 */
+  function placeNote(map) {
+    var n = document.querySelector('.note'); if (!n || !AT || !map[AT]) return;
+    n.innerHTML = map[AT].map(function (x) { return '<span>' + x + '</span>'; }).join('');
+  }
+
   /* 主題 */
   /* 固定在頂部的工具列高度會隨畫面寬度改變：量出來給 CSS 用（分類跳轉的停靠位置） */
   function measureSticky() {
@@ -16,6 +38,7 @@ window.CD = (function () {
   }
   window.addEventListener('resize', function () { clearTimeout(measureSticky.t); measureSticky.t = setTimeout(measureSticky, 120); });
   function initTheme() {
+    initPlace();
     setTimeout(measureSticky, 0);
     var html = document.documentElement, saved = null;
     try { saved = localStorage.getItem('cd-theme'); } catch (e) { }
@@ -28,11 +51,15 @@ window.CD = (function () {
       _t.langs.forEach(function (l) {
         var a = document.createElement('a'); a.textContent = NAMES[l]; a.lang = l;
         if (l === _t.lang) a.className = 'on';
-        else a.href = '?lang=' + l;
+        else a.href = '?' + (am ? 'at=' + AT + '&' : '') + 'lang=' + l;
         a.addEventListener('click', function () { if (a.href) a.href = a.href.split('#')[0] + location.hash; });
         sw.appendChild(a);
       });
       btn.parentNode.insertBefore(sw, btn);
+    }
+    if (btn && !document.querySelector('.log-btn')) {
+      var lg = document.createElement('a'); lg.className = 'log-btn'; lg.href = 'changelog.html'; lg.textContent = _t('更新紀錄');
+      btn.parentNode.insertBefore(lg, btn.previousSibling && btn.previousSibling.className === 'lang-sw' ? btn.previousSibling : btn);
     }
     if (btn) btn.addEventListener('click', function () {
       var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -227,6 +254,50 @@ window.CD = (function () {
       m.querySelector('button').addEventListener('click', function () { g.querySelectorAll('.collapsed').forEach(function (c) { c.classList.remove('collapsed', 'hidden'); }); m.remove(); apply(); focusKeys(g); });
       g.parentNode.insertBefore(m, g.nextSibling);
     });
+  }
+
+  /* 小工具、創作者介面共用的頁面：能用的標籤、能用的屬性、會被刪掉的 */
+  function tagPage(d, sub) {
+    var html = '', sections = [];
+    d.groups.forEach(function (g) {
+      var list = d.tags.filter(function (t) { return t.g === g.id; }); if (!list.length) return;
+      var n = d.byCard ? list.length : list.reduce(function (s, t) { return s + t.tags.length; }, 0);
+      sections.push({ id: g.id, name: g.name, count: n, accent: g.accent });
+      html += '<section class="cat" id="cat-' + g.id + '" style="--c:var(--accent-' + g.accent + ')"><h2>' + esc(g.name) + '<span class="n">' + n + '</span></h2><div class="grid">';
+      list.forEach(function (t) {
+        var pv = t.pv != null ? t.pv : t.ex;
+        html += '<div class="card bycat" data-status="both" data-search="' + esc(t.tags.concat(t.props || []).join(' ') + ' ' + t.desc) + '">'
+          + '<div class="head"><div class="tagnames">' + t.tags.map(function (x) { return '<code>&lt;' + x + '&gt;</code>'; }).join('') + (t.props || []).map(function (x) { return '<code>' + x + '</code>'; }).join('') + '</div></div>'
+          + '<div class="desc">' + esc(t.desc) + '</div>'
+          + (pv ? '<div class="preview wpv">' + pv.split('@IMG').join(IMG) + '</div>' : '')
+          + codeBlock(t.ex, t.props && t.props.length ? { word: t.props } : { tag: t.tags }) + '</div>';
+      });
+      html += '</div></section>';
+    });
+    if (d.attrs && d.attrs.length) {
+      sections.push({ id: 'attrs', name: _t('可以用的屬性'), count: d.attrs.length, accent: 3 });
+      html += _t('<section class="cat" id="cat-attrs" style="--c:var(--accent-3)"><h2>可以用的屬性<span class="n">') + d.attrs.length + _t('</span><span class="sub">其他屬性全部刪掉</span></h2><div class="grid">');
+      d.attrs.forEach(function (a) {
+        html += '<div class="card bycat" data-status="both" data-search="' + esc(a.name + ' ' + a.desc) + '">'
+          + '<div class="head"><div class="tagnames"><code>' + esc(a.name) + '</code></div></div>'
+          + '<div class="desc">' + esc(a.desc) + '</div>'
+          + (a.links ? '<div class="links">' + a.links.map(function (l) { return '<a href="' + l[1] + '">' + esc(l[0]) + ' →</a>'; }).join('') + '</div>' : '')
+          + codeBlock(a.ex, { word: a.name.split(' / ') }) + '</div>';
+      });
+      html += '</div></section>';
+    }
+    if (d.blockedTags) {
+      var nb = d.blockedTags.length + d.blockedAttrs.length + d.blockedCss.length;
+      var chips = function (list, tag) { return chipList(list.map(function (x) { return { n: tag ? '<' + x[0] + '>' : x[0], r: x[1] }; }), 'n', 'r'); };
+      sections.push({ id: 'none', name: _t('會被刪掉的'), count: nb, color: 'var(--no)' });
+      html += _t('<section class="cat" id="cat-none" data-status="none" style="--c:var(--no)"><h2>會被刪掉的<span class="n">') + nb + _t('</span><span class="sub">寫了會整個被刪掉</span></h2>')
+        + sub[0] + chips(d.blockedTags, 1) + sub[1] + chips(d.blockedAttrs) + sub[2] + chips(d.blockedCss) + '</section>';
+    }
+    html += _t('<div class="empty hidden" id="emptyMsg">沒有符合的項目</div>');
+    document.getElementById('main').innerHTML = html;
+    buildCatNav(document.getElementById('catnav'), sections);
+    bindSearch(document.getElementById('q'));
+    apply();
   }
 
   /* ════════ 預覽引擎 ════════
@@ -459,7 +530,13 @@ window.CD = (function () {
         BGS = BGS.replace('background-color: #a78bfa55; ', clipText ? 'background-color: #a78bfa; ' : 'background-color: #a78bfa55; ');
         brest += ctx2;
         tree = N('div', { c: 'dm origrow' }, [N('span', { c: 'orig', site: 1 }, [N('img', { a: IMGA }), N('small', {}, [_t('背景用的圖')])]), N('div', { c: 'dm bgd', st: BGS + '"' + IMG + '"' + brest, e: BGS + _t('圖片網址') + brest, t: 1 }, [clipText ? _t('漸層字') : _t('內容')])]);
-        note = _t('虛線＝邊框，背景是一張小圖＋淡色'); break;
+        note = _t('虛線＝邊框，背景是一張小圖＋淡色');
+        if (AT === 'widget' || AT === 'creator') { // 這兩個位置不能寫 url()，改用漸層示範
+          var gst = (BGS + brest).replace('url()', 'linear-gradient(135deg,#e72563,#4da8f0)');
+          tree = N('div', { c: 'dm origrow' }, [N('div', { c: 'dm bgd', s: gst, t: 1 }, [clipText ? _t('漸層字') : _t('內容')])]);
+          note = _t('虛線＝邊框，背景是一塊小漸層＋淡色');
+        }
+        break;
       case 'placec':
         tree = N('div', { c: 'dm placec', s: 'display: grid', e: 'height: 70px', t: 1 }, [I('1'), I('2')]);
         note = _t('虛線框＝設定的元素（格狀，高 70px）'); break;
@@ -633,7 +710,7 @@ window.CD = (function () {
     setTimeout(function () { document.querySelectorAll('.mo .tr').forEach(function (el) { el.classList.add('go'); }); }, 500);
   }
 
-  return { fitLists: fitLists, listCard: listCard, lcSel: lcSel, lcPeek: lcPeek, lcBack: lcBack, focusKeys: focusKeys, pv: pv, remPx: remPx, demo: demo, demoKind: demoKind, copyBtn: copyBtn, animPreview: animPreview, transPreview: transPreview, replay: replay, initMotion: initMotion, mapAnim: mapAnim, stylePreview: stylePreview, initTheme: initTheme, loadJSON: loadJSON, esc: esc, hl: hl, copy: copy, codeBlock: codeBlock, reg: reg, buildCatNav: buildCatNav, alignCards: alignCards, bindStatusFilter: bindStatusFilter, bindSearch: bindSearch, apply: apply, statusPill: statusPill, statusBadge: statusBadge, statusGroups: statusGroups, legend: legend, chipList: chipList, moreButton: moreButton, STATUS_NAME: STATUS_NAME, state: state };
+  return { at: AT, places: PLACES, placeNote: placeNote, tagPage: tagPage, fitLists: fitLists, listCard: listCard, lcSel: lcSel, lcPeek: lcPeek, lcBack: lcBack, focusKeys: focusKeys, pv: pv, remPx: remPx, demo: demo, demoKind: demoKind, copyBtn: copyBtn, animPreview: animPreview, transPreview: transPreview, replay: replay, initMotion: initMotion, mapAnim: mapAnim, stylePreview: stylePreview, initTheme: initTheme, loadJSON: loadJSON, esc: esc, hl: hl, copy: copy, codeBlock: codeBlock, reg: reg, buildCatNav: buildCatNav, alignCards: alignCards, bindStatusFilter: bindStatusFilter, bindSearch: bindSearch, apply: apply, statusPill: statusPill, statusBadge: statusBadge, statusGroups: statusGroups, legend: legend, chipList: chipList, moreButton: moreButton, STATUS_NAME: STATUS_NAME, state: state };
 })();
 
 // 連到其他站（加了 data-carry 的連結）：把目前的語言和深淺設定帶過去（?lang=…&theme=…）
@@ -649,31 +726,16 @@ window.CD = (function () {
 if (window._t && _t.page) _t.page(document.body);
 
 /* ── 更新公告 ──────────────────────────────────────────────
- * 每次新進入網站（同一個分頁裡換頁不算）跳一次，按「關閉」或 Esc 收起。
- * 要發新公告：改 NOTICE 的 id 和內容；翻譯寫在下面的 _t.add。 */
+ * 內容讀 data/changelog.js 的第一筆。每個瀏覽器只跳一次，之後不再跳，直到下一筆新的。 */
 (function () {
-  var NOTICE = {
-    id: '2026-12-04',
-    date: '2026/12/04',
-    intro: 'CaveDuck 聊天室升級到 DOMPurify 3.4.17，新開放 8 個屬性：',
-    items: [
-      { label: 'SVG', href: 'svg.html', text: 'pointer-events、vector-effect、dominant-baseline、text-orientation' },
-      { label: 'MathML', href: 'mathml.html', text: 'columnalign、columnspacing' },
-      { label: 'HTML', href: 'html-tags.html', text: 'command、commandfor' }
-    ]
-  };
-  if (window._t && _t.add) _t.add({
-    '更新內容': { en: 'What’s new', ko: '업데이트 내용', ja: '更新内容' },
-    '關閉': { en: 'Close', ko: '닫기', ja: '閉じる' },
-    'CaveDuck 聊天室升級到 DOMPurify 3.4.17，新開放 8 個屬性：': { en: 'CaveDuck chat now uses DOMPurify 3.4.17, which allows 8 more attributes:', ko: 'CaveDuck 채팅이 DOMPurify 3.4.17로 업그레이드되어 속성 8개가 새로 허용됨:', ja: 'CaveDuck のチャットが DOMPurify 3.4.17 になり、属性が 8 つ使えるようになった：' },
-    'command、commandfor': { en: 'command, commandfor', ko: 'command, commandfor', ja: 'command、commandfor' },
-    'pointer-events、vector-effect、dominant-baseline、text-orientation': { en: 'pointer-events, vector-effect, dominant-baseline, text-orientation', ko: 'pointer-events, vector-effect, dominant-baseline, text-orientation', ja: 'pointer-events、vector-effect、dominant-baseline、text-orientation' },
-    'columnalign、columnspacing': { en: 'columnalign, columnspacing', ko: 'columnalign, columnspacing', ja: 'columnalign、columnspacing' }
-  });
+  var NOTICE = (window.CD_CHANGELOG || [])[0], KEY = 'cd-notice';
+  if (!NOTICE) return;
+  try {
+    if (localStorage.getItem(KEY) === NOTICE.id) return;
+    localStorage.setItem(KEY, NOTICE.id);
+  } catch (e) { }
+  if (document.body.getAttribute('data-page') === 'changelog') return;
   var tr = function (s) { return window._t ? _t(s) : s; };
-  var KEY = 'cd-notice';
-  try { if (sessionStorage.getItem(KEY) === NOTICE.id) return; } catch (e) { }
-
   var css = '.cdn-back{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}'
     + '.cdn-box{width:100%;max-width:440px;background:var(--card);color:var(--text);border:1px solid var(--card-border);border-radius:14px;box-shadow:var(--shadow);padding:20px 22px 18px}'
     + '.cdn-hd{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}'
@@ -682,36 +744,28 @@ if (window._t && _t.page) _t.page(document.body);
     + '.cdn-box p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--text-2)}'
     + '.cdn-box ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}'
     + '.cdn-box li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55}'
-    + '.cdn-box li a{flex:none;min-width:58px;text-align:center;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--card-border);color:var(--accent-3);text-decoration:none}'
+    + '.cdn-box li a{flex:none;min-width:88px;text-align:center;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--card-border);color:var(--accent-3);text-decoration:none}'
     + '.cdn-box li a:hover{border-color:var(--accent-3)}'
     + '.cdn-box li code{font-size:12.5px}'
     + '.cdn-close{display:block;margin:0 auto;padding:6px 28px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-3);color:var(--text);font-size:14px}'
     + '.cdn-close:hover{border-color:var(--card-hover)}';
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function show() {
-    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    var back = document.createElement('div');
-    back.className = 'cdn-back';
-    back.innerHTML = '<div class="cdn-box" role="dialog" aria-modal="true" aria-labelledby="cdn-title">'
-      + '<div class="cdn-hd"><h2 id="cdn-title">' + esc(tr('更新內容')) + '</h2><span>' + esc(NOTICE.date) + '</span></div>'
-      + '<p>' + esc(tr(NOTICE.intro)) + '</p><ul>'
-      + NOTICE.items.map(function (it) {
-        return '<li><a href="' + it.href + '">' + esc(tr(it.label)) + '</a><code>' + esc(tr(it.text)) + '</code></li>';
-      }).join('')
-      + '</ul><button type="button" class="cdn-close">' + esc(tr('關閉')) + '</button></div>';
-    document.body.appendChild(back);
-    var btn = back.querySelector('.cdn-close');
-    function close() {
-      try { sessionStorage.setItem(KEY, NOTICE.id); } catch (e) { }
-      document.removeEventListener('keydown', onKey);
-      back.remove();
-    }
-    function onKey(e) { if (e.key === 'Escape') close(); }
-    btn.addEventListener('click', close);
-    document.addEventListener('keydown', onKey);
-    back.querySelectorAll('li a').forEach(function (a) { a.addEventListener('click', function () { try { sessionStorage.setItem(KEY, NOTICE.id); } catch (e) { } }); });
-    btn.focus();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  var back = document.createElement('div');
+  back.className = 'cdn-back';
+  back.innerHTML = '<div class="cdn-box" role="dialog" aria-modal="true" aria-labelledby="cdn-title">'
+    + '<div class="cdn-hd"><h2 id="cdn-title">' + esc(tr('更新內容')) + '</h2><span>' + esc(NOTICE.date) + '</span></div>'
+    + '<p>' + esc(tr(NOTICE.intro)) + '</p><ul>'
+    + NOTICE.items.map(function (it) {
+      var g = it.code ? 'code' : 'span';
+      return '<li><a href="' + it.href + '">' + esc(tr(it.label)) + '</a><' + g + '>' + esc(tr(it.text)) + '</' + g + '></li>';
+    }).join('')
+    + '</ul><button type="button" class="cdn-close">' + esc(tr('關閉')) + '</button></div>';
+  document.body.appendChild(back);
+  function close() { document.removeEventListener('keydown', onKey); back.remove(); }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  back.querySelector('.cdn-close').addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
+  back.querySelector('.cdn-close').focus();
 })();

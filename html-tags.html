@@ -55,12 +55,25 @@
 <main class="main" id="main"><div class="empty">載入中…</div></main>
 
 <script src="data/html-tags.js"></script>
+<script src="data/changelog.js"></script>
 <script src="assets/app.js"></script>
 <script>
 CD.initTheme();
-document.getElementById('legend').innerHTML = CD.legend(['both','chat','creator','none']);
+var AT = CD.at === 'char' || CD.at === 'chat' ? CD.at : '';
+if (AT) {
+  document.getElementById('seg').parentNode.remove();
+  CD.placeNote({
+    char: [_t('角色介紹能直接寫的 HTML 標籤列在下面；標題、清單、表格改用 <a href="markdown.html" style="color:var(--creator);text-decoration:underline">Markdown</a> 寫。')],
+    chat: [_t('聊天室幾乎所有標籤都能用。多行的 HTML，前後用 <code>```</code> 或 <code>~~~</code> 包起來。')]
+  });
+} else document.getElementById('legend').innerHTML = CD.legend(['both','chat','creator','none']);
 CD.loadJSON('data/html-tags.json').then(function (d) {
   var groups = d.groups, byG = {};
+  // 有指定位置：那裡不能用的移到「不支援」
+  if (AT) d.items = d.items.map(function (it) {
+    if (it.status === 'both' || it.status === 'none' || it.status === (AT === 'char' ? 'creator' : 'chat')) return it;
+    return { tag: it.tag, status: 'none', group: 'none', attrs: [], reason: AT === 'char' && it.md && it.md !== 'quote' ? _t('改用 Markdown 寫') : '' };
+  });
   d.items.forEach(function (it) { (byG[it.group] = byG[it.group] || []).push(it); });
   var order = { both: 0, creator: 1, chat: 2, none: 3 };
   var html = '', sections = [];
@@ -74,15 +87,16 @@ CD.loadJSON('data/html-tags.json').then(function (d) {
       html += _t('<p class="sub" style="margin-bottom:.5rem">這些貼進去會被整個刪掉，不用花時間試。</p>') + CD.chipList(items.map(function (i) { return { n: '<' + i.tag + '>', r: i.reason }; }), 'n', 'r');
     } else {
       items.sort(function (a, b) { return a.tag.localeCompare(b.tag); });
-      html += CD.statusGroups(items, ['both', 'creator', 'chat'], function (it) {
+      var render = function (it) {
         return '<div class="card" data-status="' + it.status + '" data-search="' + CD.esc(it.tag + ' ' + it.desc) + '">'
-          + '<div class="head"><div class="name">&lt;' + CD.esc(it.tag) + '&gt;</div>' + CD.statusBadge(it.status) + '</div>'
+          + '<div class="head"><div class="name">&lt;' + CD.esc(it.tag) + '&gt;</div>' + (AT ? '' : CD.statusBadge(it.status)) + '</div>'
           + '<div class="desc">' + CD.esc(it.desc) + '</div>'
           + (it.attrs.length ? _t('<div class="chips"><span class="lbl">常用設定</span>') + it.attrs.map(function (a) { return '<span class="chip">' + CD.esc(a) + '</span>'; }).join('') + '</div>' : '')
-          + (it.md ? '<a class="mdlink' + (it.md === 'quote' ? ' no' : '') + '" href="markdown.html#md-' + it.md + '">📝 ' + (it.md === 'quote' ? _t('Markdown 引用無效') : _t('也可以用 Markdown 寫')) + ' →</a>' : '')
+          + (it.md && AT !== 'chat' ? '<a class="mdlink' + (it.md === 'quote' ? ' no' : '') + '" href="markdown.html#md-' + it.md + '">📝 ' + (it.md === 'quote' ? _t('Markdown 引用無效') : _t('也可以用 Markdown 寫')) + ' →</a>' : '')
           + (it.preview ? '<div class="preview">' + it.preview + '</div>' : '')
           + CD.codeBlock(it.example, { tag: it.tag }) + '</div>';
-      });
+      };
+      html += AT ? '<div class="grid">' + items.map(render).join('') + '</div>' : CD.statusGroups(items, ['both', 'creator', 'chat'], render);
     }
     html += '</section>';
   });

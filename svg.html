@@ -9,8 +9,14 @@
 .preview.fig{display:flex;align-items:center;justify-content:center;min-height:76px}
 .preview.fig svg{max-width:100%;height:auto}
 </style>
+<style>
+.paste{margin:.9rem 1.2rem 0;padding:.9rem 1.1rem;background:var(--card);border:1px solid var(--card-border);border-left:4px solid var(--accent-3);border-radius:10px}
+.paste h2{font-size:15px;font-weight:700}.paste p{font-size:13.5px;color:var(--text-2);margin:.3rem 0 .7rem}
+.paste p code{background:var(--bg-3);border-radius:4px;padding:0 5px}
+.paste-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:.7rem}
+</style>
 </head>
-<body>
+<body data-at="chat">
 <header class="top">
   <a class="back" href="index.html">← 回首頁</a>
   <h1><span class="ico">🔷</span> SVG 圖形</h1>
@@ -27,12 +33,22 @@
   <span>SVG 是用程式碼「畫圖」的方式。<strong>只有聊天室能用</strong>，貼進角色介面會整段被刪掉。</span>
   <span>所有圖形都要包在 <code>&lt;svg&gt;</code> 裡；漸層、濾鏡先放進 <code>&lt;defs&gt;</code>，再用 <code>fill="url(#名字)"</code> 或 <code>filter="url(#名字)"</code> 套用。</span>
 </div>
+<div class="paste" id="paste">
+  <h2>怎麼貼到聊天室</h2>
+  <p>多行的 SVG，前後用 <code>```</code> 或 <code>~~~</code> 包起來。寫成一行的可以直接貼。</p>
+  <div class="paste-g" id="pasteG"></div>
+</div>
 <main class="main" id="main"><div class="empty">載入中…</div></main>
 
 <script src="data/svg.js"></script>
+<script src="data/changelog.js"></script>
 <script src="assets/app.js"></script>
 <script>
 CD.initTheme();
+(function () {
+  var S = '<svg viewBox="0 0 200 60" width="200" height="60">\n<rect width="200" height="60" rx="10" fill="#6c63ff"/>\n<circle cx="30" cy="30" r="16" fill="#ffd54a"/>\n<text x="60" y="36" font-size="16" fill="#fff">HP 80</text>\n</svg>';
+  document.getElementById('pasteG').innerHTML = ['```', '~~~'].map(function (f) { return CD.codeBlock(f + '\n' + S + '\n' + f, { any: [f] }); }).join('');
+})();
 CD.loadJSON('data/svg.json').then(function (d) { renderFigPage(d, '<', '>'); });
 
 function renderFigPage(d, open, close) {
