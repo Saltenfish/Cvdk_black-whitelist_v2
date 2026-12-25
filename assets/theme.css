@@ -79,6 +79,10 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 .lang-sw a{padding:3px 10px;border-radius:999px;color:var(--text-2);white-space:nowrap}
 .lang-sw a[href]:hover{color:var(--text)}
 .lang-sw a.on{background:var(--card);color:var(--text);font-weight:700;box-shadow:0 0 0 1px var(--card-border)}
+/* 更新紀錄按鈕、位置標記（app.js 自動加） */
+.log-btn{border:1px solid var(--card-border);background:var(--bg-3);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.log-btn:hover{color:var(--text);border-color:var(--card-hover)}
+.top h1 .place{font-size:12px;font-weight:600;color:var(--info);background:var(--info-bg);border:1px solid var(--info-bd);border-radius:999px;padding:1px 9px;white-space:nowrap}
 /* 其他語言版的 CSS 文字 */
 html[lang="en"]{--toggle-text:"Light"}
 html[lang="en"][data-theme="light"]{--toggle-text:"Dark"}
@@ -436,3 +440,12 @@ section.cat+section.cat{border-top:1px solid var(--card-border);padding-top:1.3r
 .grid.famgrid>.card.fam.lc{flex:1 1 var(--lcw,700px);min-width:min(100%,360px)}
 .lcb{grid-template-columns:minmax(220px,320px) minmax(0,1fr)}
 /* hover 預覽：兩格固定左右並排，不換行 */
+
+/* 手機頂欄：標題自己一行，按鈕排在下一行 */
+@media (max-width:600px){
+  .top{gap:.45rem .5rem}
+  .top h1{flex:1 1 100%}
+  .top .back + h1{flex:1 1 calc(100% - 120px)}
+  .log-btn,.theme-btn{padding:4px 10px;font-size:12px}
+  .lang-sw{font-size:12px}.lang-sw a{padding:3px 8px}
+}

@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/i18n.js"></script>
 <style>.card .codebox .code{max-height:3.4em;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}</style>
+<style>.nourl{color:var(--no);font-weight:600;font-size:12px}</style>
 </head>
 <body>
 <header class="top">
@@ -27,11 +28,26 @@
 <main class="main" id="main"><div class="empty">載入中…</div></main>
 
 <script src="data/css-props.js"></script>
+<script src="data/changelog.js"></script>
 <script src="assets/app.js"></script>
 <script>
 CD.initTheme();
+var NOURL = CD.at === 'widget' || CD.at === 'creator';
+var URLP = /^(background|background-image|border-image|border-image-source|list-style|list-style-image|mask|mask-image|cursor|filter|backdrop-filter|clip-path|shape-outside|content)$/;
+CD.placeNote({
+  char: [_t('<code>position:fixed</code> 的效果等同 absolute；最前面和最後面元素的上下外距會歸零；<code>animation</code> 只能用平台已有的動畫名稱，例如 bounce、fadeIn、pulse。'), _t('創作者評論預設只顯示 600px 高，其餘要按「看更多」。')],
+  chat: [_t('<code>position:fixed</code> 的效果等同 absolute；最前面和最後面元素的上下外距會歸零；<code>animation</code> 只能用平台已有的動畫名稱，例如 bounce、fadeIn、pulse。')],
+  widget: [_t('style 裡不能寫 <code>url()</code>，背景用顏色或漸層。')],
+  creator: [_t('style 裡不能寫 <code>url()</code>，背景用顏色或漸層，圖片用 <code>&lt;img&gt;</code> 放。')]
+});
 CD.loadJSON('data/css-props.json').then(function (d) {
   var byG = {};
+  if (NOURL) d.items = d.items.map(function (i) {
+    if (!URLP.test(i.prop) || !i.desc) return i;
+    var o = {}; for (var k in i) o[k] = i[k];
+    o.nourl = 1; if (i.prop === 'list-style-image') o.example = 'list-style-image: linear-gradient(#e72563,#4da8f0)';
+    return o;
+  });
   d.items.forEach(function (it) { (byG[it.group] = byG[it.group] || []).push(it); });
   var ORDER = ['both', 'unverified', 'chat'];
   var html = '', sections = [];
@@ -65,7 +81,7 @@ CD.loadJSON('data/css-props.json').then(function (d) {
   function card(it) {
     return '<div class="card bycat" data-status="' + it.status + '" data-search="' + CD.esc(it.prop + ' ' + it.desc) + '">'
       + '<div class="head"><div class="name">' + CD.esc(it.prop) + '</div></div>'
-      + (it.desc ? '<div class="desc">' + CD.esc(it.desc) + '</div>' : '')
+      + (it.desc ? '<div class="desc">' + CD.esc(it.desc) + (it.nourl ? _t('<br><b class="nourl">這裡不能寫 url()</b>') : '') + '</div>' : '')
       + (function (x) { return x.html + CD.codeBlock(x.code, x.key); })(pvFor(it.prop, it.group, it.example)) + '</div>';
   }
   function tile(name, short, x, search) {

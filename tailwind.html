@@ -75,9 +75,11 @@ img.hvel{width:48px;height:48px;border-radius:6px}
 <script src="data/tailwind-hover.js"></script>
 <script src="data/tailwind-variants.js"></script>
 <script src="data/css-props.js"></script>
+<script src="data/changelog.js"></script>
 <script src="assets/app.js"></script>
 <script>
 CD.initTheme();
+if (CD.at) document.querySelector('.note span').innerHTML = _t('<strong>怎麼用：</strong>把 class 名稱加在標籤上，例如 <code>&lt;div class="p-4 rounded-lg bg-primary"&gt;</code>，多個用空白隔開。');
 var LIMIT = 24, TILE_LIMIT = 12, LCN = 0;
 Promise.all([CD.loadJSON('data/tailwind.json'), CD.loadJSON('data/css-props.json', true).catch(function () { return { items: [] }; }), CD.loadJSON('data/tailwind-hover.json', true).catch(function () { return { items: [] }; }), CD.loadJSON('data/tailwind-variants.json', true).catch(function () { return { variants: {} }; })]).then(function (res) {
   var d = res[0], cssDesc = {};

@@ -10,8 +10,18 @@
 .hero h1{font-size:30px;font-weight:800;letter-spacing:.01em;line-height:1.25;display:flex;align-items:center;gap:.6rem}
 .hero h1 .ico{color:var(--ok);font-family:ui-monospace,monospace;font-size:24px}
 .hero p{margin-top:.6rem;color:var(--text-2);font-size:15px;max-width:640px}
-.hero .legend{margin-top:1rem;background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:.6rem .9rem;display:inline-flex;gap:1rem}
-.hero .legend span{font-size:13px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.2rem}
+.pk{text-align:left;background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.15rem;transition:border-color .18s,background .18s}
+.pk:hover{border-color:var(--card-hover)}
+.pk.on{border-color:var(--ok);background:var(--ok-bg)}
+.pk .ico{font-size:24px;line-height:1.2}.pk .t{font-size:16px;font-weight:700}.pk .s{font-size:12px;color:var(--text-2)}
+.place-sec{background:var(--bg-2);border:1px solid var(--card-border);border-radius:14px;margin-bottom:.7rem;scroll-margin-top:70px}
+.place-sec>summary{cursor:pointer;padding:.85rem 1.1rem;list-style:none;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.place-sec>summary::-webkit-details-marker{display:none}
+.place-sec>summary::before{content:"▸";color:var(--text-3)}
+.place-sec[open]>summary::before{content:"▾"}
+.place-sec .st{font-size:16px;font-weight:700}.place-sec .sd{font-size:12.5px;color:var(--text-2)}
+.place-sec .cards{padding:.1rem 1.1rem 1.1rem}
 .wrap{max-width:1100px;margin:0 auto;padding:0 1.2rem 4rem}
 .tier{margin-top:1.8rem}
 .tier h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);display:flex;align-items:center;gap:.7rem}
@@ -32,7 +42,7 @@
 .tile.small h3{font-size:15px}
 .tile.small .d{font-size:12.5px}
 footer{max-width:1100px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--text-3);font-size:12px}
-@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.pick{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.cards{grid-template-columns:1fr}.hero h1{font-size:24px}.hero{padding-top:1.6rem}}
 </style>
 </head>
@@ -43,72 +53,57 @@ footer{max-width:1100px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--text-
 </header>
 
 <div class="hero">
-  <h1><span class="ico">◈</span> 這個標籤，能在 CaveDuck 使用嗎？</h1>
-  <p>查 HTML 標籤、CSS 屬性、Tailwind 類別、動畫效果、SVG 圖形和數學公式，在<strong>聊天室</strong>和<strong>角色介面</strong>到底能不能用。</p>
-  <div class="legend" id="legend"></div>
+  <h1><span class="ico">◈</span> 你要寫在哪裡？</h1>
+  <p>先選位置，下面會列出那裡能用的標籤、CSS、動畫。</p>
+  <div class="pick" id="pick">
+    <button type="button" class="pk" data-p="char"><span class="ico">🪪</span><span class="t">角色介紹</span><span class="s">角色頁上的介紹文字</span></button>
+    <button type="button" class="pk" data-p="chat"><span class="ico">💬</span><span class="t">聊天室</span><span class="s">開場白和對話訊息</span></button>
+    <button type="button" class="pk" data-p="widget"><span class="ico">🧩</span><span class="t">小工具</span><span class="s">聊天訊息下方的狀態欄</span></button>
+    <button type="button" class="pk" data-p="creator"><span class="ico">👤</span><span class="t">創作者介面</span><span class="s">個人簡介和貼文</span></button>
+  </div>
 </div>
 
 <div class="wrap">
-  <div class="tier">
-    <h2>常用工具</h2>
-    <p>最常查的五頁。</p>
+  <details class="place-sec" id="p-char">
+    <summary><span class="st">角色介紹</span><span class="sd">角色頁上的介紹文字</span></summary>
     <div class="cards">
-      <a class="tile" href="markdown.html" style="--c:var(--accent-6)">
-        <div class="ico">📝</div><h3>Markdown</h3>
-        <div class="d">用 <code>#</code>、<code>-</code>、<code>|</code> 這些符號排標題、清單、表格。</div>
-        <div class="pills"><span class="pill both" id="n-md-both">—</span><span class="pill creator" id="n-md-creator">—</span></div>
-      </a>
-      <a class="tile" href="html-tags.html" style="--c:var(--ok)">
-        <div class="ico">🏷️</div><h3>HTML 標籤</h3>
-        <div class="d">想知道 <code>&lt;table&gt;</code>、<code>&lt;details&gt;</code> 這些標籤能不能貼進角色卡？按用途分好類，每個標籤都寫了它能做什麼。</div>
-        <div class="pills"><span class="pill both" id="n-tag-both">—</span><span class="pill chat" id="n-tag-chat">—</span><span class="pill creator" id="n-tag-creator">—</span></div>
-      </a>
-      <a class="tile" href="animate.html" style="--c:var(--accent-7)">
-        <div class="ico">✨</div><h3>動畫效果</h3>
-        <div class="d">想讓文字彈跳、閃爍、淡入淡出？這裡有全部 Animate.css 動畫，每個都有預覽，看中哪個直接複製。</div>
-        <div class="pills"><span class="pill both">兩邊都能用</span><span class="pill muted" id="n-anim">— 個動畫</span></div>
-      </a>
-      <a class="tile" href="tailwind.html" style="--c:var(--accent-1)">
-        <div class="ico">💠</div><h3>Tailwind 類別</h3>
-        <div class="d">不能用 style，那就改用 class 。把近 2000 個可用 class 分成「排版、間距、文字、顏色…」，找東西快很多。</div>
-        <div class="pills"><span class="pill both">兩邊都能用</span><span class="pill muted" id="n-tw">— 個類別</span></div>
-      </a>
-      <a class="tile" href="css-props.html" style="--c:var(--creator)">
-        <div class="ico">🎨</div><h3>CSS 屬性</h3>
-        <div class="d">在 <code>style=""</code> 裡可以寫什麼？按主題分好，顯示每個屬性的效果。</div>
-        <div class="pills"><span class="pill both">兩邊都能用</span><span class="pill muted" id="n-css-both">—</span></div>
-      </a>
+      <a class="tile" href="markdown.html?at=char" style="--c:var(--accent-6)"><div class="ico">📝</div><h3>Markdown</h3><div class="d">用 <code>#</code>、<code>-</code>、<code>|</code> 這些符號排標題、清單、表格。</div><div class="pills"><span class="pill muted" data-n="md-char">—</span></div></a>
+      <a class="tile" href="html-tags.html?at=char" style="--c:var(--ok)"><div class="ico">🏷️</div><h3>HTML 標籤</h3><div class="d">哪些標籤能貼，每個都寫了它能做什麼。</div><div class="pills"><span class="pill muted" data-n="tag-char">—</span></div></a>
+      <a class="tile" href="animate.html?at=char" style="--c:var(--accent-7)"><div class="ico">✨</div><h3>動畫效果</h3><div class="d">全部 Animate.css 動畫，每個都有預覽，看中哪個直接複製。</div><div class="pills"><span class="pill muted" data-n="an-char">—</span></div></a>
+      <a class="tile" href="tailwind.html?at=char" style="--c:var(--accent-1)"><div class="ico">💠</div><h3>Tailwind 類別</h3><div class="d">用 class 寫外觀，分成「排版、間距、文字、顏色…」。</div><div class="pills"><span class="pill muted" data-n="tw-char">—</span></div></a>
+      <a class="tile" href="css-props.html?at=char" style="--c:var(--creator)"><div class="ico">🎨</div><h3>CSS 屬性</h3><div class="d">在 <code>style=""</code> 裡可以寫什麼？顯示每個屬性的效果。</div><div class="pills"><span class="pill muted" data-n="css-char">—</span></div></a>
     </div>
-  </div>
-
-  <div class="tier">
-    <h2>小工具</h2>
-    <p>顯示在聊天訊息下方的狀態欄。</p>
+  </details>
+  <details class="place-sec" id="p-chat">
+    <summary><span class="st">聊天室</span><span class="sd">開場白和對話訊息</span></summary>
     <div class="cards">
-      <a class="tile" href="widget.html" style="--c:var(--accent-5)">
-        <div class="ico">🧩</div><h3>小工具</h3>
-        <div class="d">小工具（狀態欄）能寫哪些標籤和屬性、哪些會被刪掉。寫在小工具裡的規則和聊天室、角色介面都不一樣。</div>
-        <div class="pills"><span class="pill info">小工具限定</span><span class="pill muted">47 個標籤</span></div>
-      </a>
+      <a class="tile" href="markdown.html?at=chat" style="--c:var(--accent-6)"><div class="ico">📝</div><h3>Markdown</h3><div class="d">用 <code>#</code>、<code>-</code>、<code>|</code> 這些符號排標題、清單、表格。</div><div class="pills"><span class="pill muted" data-n="md-chat">—</span></div></a>
+      <a class="tile" href="html-tags.html?at=chat" style="--c:var(--ok)"><div class="ico">🏷️</div><h3>HTML 標籤</h3><div class="d">哪些標籤能貼，每個都寫了它能做什麼。</div><div class="pills"><span class="pill muted" data-n="tag-chat">—</span></div></a>
+      <a class="tile" href="animate.html?at=chat" style="--c:var(--accent-7)"><div class="ico">✨</div><h3>動畫效果</h3><div class="d">全部 Animate.css 動畫，每個都有預覽，看中哪個直接複製。</div><div class="pills"><span class="pill muted" data-n="an-chat">—</span></div></a>
+      <a class="tile" href="tailwind.html?at=chat" style="--c:var(--accent-1)"><div class="ico">💠</div><h3>Tailwind 類別</h3><div class="d">用 class 寫外觀，分成「排版、間距、文字、顏色…」。</div><div class="pills"><span class="pill muted" data-n="tw-chat">—</span></div></a>
+      <a class="tile" href="css-props.html?at=chat" style="--c:var(--creator)"><div class="ico">🎨</div><h3>CSS 屬性</h3><div class="d">在 <code>style=""</code> 裡可以寫什麼？顯示每個屬性的效果。</div><div class="pills"><span class="pill muted" data-n="css-chat">—</span></div></a>
+      <a class="tile" href="svg.html" style="--c:var(--accent-3)"><div class="ico">🔷</div><h3>SVG 圖形</h3><div class="d">畫圓、畫線、做漸層，還有怎麼貼進聊天室。</div><div class="pills"><span class="pill muted" data-n="svg-chat">—</span></div></a>
+      <a class="tile" href="mathml.html" style="--c:var(--accent-3)"><div class="ico">∑</div><h3>數學公式</h3><div class="d">分數、根號、上下標、Σ 這些數學符號怎麼寫。</div><div class="pills"><span class="pill muted" data-n="math-chat">—</span></div></a>
     </div>
-  </div>
-
-  <div class="tier">
-    <h2>只有聊天室能用</h2>
-    <p>這兩種在角色介面會整段被刪掉，只在聊天室訊息裡有效。</p>
+  </details>
+  <details class="place-sec" id="p-widget">
+    <summary><span class="st">小工具</span><span class="sd">聊天訊息下方的狀態欄</span></summary>
     <div class="cards">
-      <a class="tile" href="svg.html" style="--c:var(--accent-3)">
-        <div class="ico">🔷</div><h3>SVG 圖形</h3>
-        <div class="d">畫圓、畫線、做漸層、加模糊或陰影特效。每個標籤都有圖可以看，還有「什麼時候會用到」。</div>
-        <div class="pills"><span class="pill chat">聊天室限定</span><span class="pill info" id="n-svg">—</span></div>
-      </a>
-      <a class="tile" href="mathml.html" style="--c:var(--accent-3)">
-        <div class="ico">∑</div><h3>數學公式</h3>
-        <div class="d">分數、根號、上下標、Σ 這些數學符號怎麼寫？用 MathML 標籤就能排出正規的公式。</div>
-        <div class="pills"><span class="pill chat">聊天室限定</span><span class="pill info" id="n-math">—</span></div>
-      </a>
+      <a class="tile" href="widget.html" style="--c:var(--ok)"><div class="ico">🏷️</div><h3>HTML 標籤</h3><div class="d">哪些標籤能貼，每個都寫了它能做什麼。</div><div class="pills"><span class="pill muted" data-n="tag-widget">—</span></div></a>
+      <a class="tile" href="animate.html?at=widget" style="--c:var(--accent-7)"><div class="ico">✨</div><h3>動畫效果</h3><div class="d">全部 Animate.css 動畫，每個都有預覽，看中哪個直接複製。</div><div class="pills"><span class="pill muted" data-n="an-widget">—</span></div></a>
+      <a class="tile" href="tailwind.html?at=widget" style="--c:var(--accent-1)"><div class="ico">💠</div><h3>Tailwind 類別</h3><div class="d">用 class 寫外觀，分成「排版、間距、文字、顏色…」。</div><div class="pills"><span class="pill muted" data-n="tw-widget">—</span></div></a>
+      <a class="tile" href="css-props.html?at=widget" style="--c:var(--creator)"><div class="ico">🎨</div><h3>CSS 屬性</h3><div class="d">在 <code>style=""</code> 裡可以寫什麼？顯示每個屬性的效果。</div><div class="pills"><span class="pill muted" data-n="css-widget">—</span></div></a>
     </div>
-  </div>
+  </details>
+  <details class="place-sec" id="p-creator">
+    <summary><span class="st">創作者介面</span><span class="sd">個人簡介和貼文</span></summary>
+    <div class="cards">
+      <a class="tile" href="creator.html" style="--c:var(--ok)"><div class="ico">🏷️</div><h3>HTML 標籤</h3><div class="d">哪些標籤能貼，每個都寫了它能做什麼。</div><div class="pills"><span class="pill muted" data-n="tag-creator">—</span></div></a>
+      <a class="tile" href="css-props.html?at=creator" style="--c:var(--creator)"><div class="ico">🎨</div><h3>CSS 屬性</h3><div class="d">在 <code>style=""</code> 裡可以寫什麼？顯示每個屬性的效果。</div><div class="pills"><span class="pill muted" data-n="css-creator">—</span></div></a>
+      <a class="tile" href="animate.html?at=creator" style="--c:var(--accent-7)"><div class="ico">✨</div><h3>動畫效果</h3><div class="d">全部 Animate.css 動畫，每個都有預覽，看中哪個直接複製。</div><div class="pills"><span class="pill muted" data-n="an-creator">—</span></div></a>
+      <a class="tile" href="creator-media.html" style="--c:var(--accent-5)"><div class="ico">🖼️</div><h3>圖片與影片</h3><div class="d">頭像、背景圖、左右滑動的圖片排怎麼寫。</div><div class="pills"><span class="pill muted" data-n="media-creator">—</span></div></a>
+    </div>
+  </details>
 
   <div class="tier">
     <h2>排版工具</h2>
@@ -136,7 +131,7 @@ footer{max-width:1100px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--text-
   </div>
 
 </div>
-<footer>資料為實際貼入 CaveDuck 聊天室與角色介面測試的結果，平台更新後可能變動。</footer>
+<footer>資料依 CaveDuck 平台的程式和實際貼上測試整理，平台更新後可能變動。</footer>
 
 <script src="data/markdown.js"></script>
 <script src="data/animate.js"></script>
@@ -147,19 +142,50 @@ footer{max-width:1100px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--text-
 <script src="data/css-props.js"></script>
 <script src="data/svg.js"></script>
 <script src="data/mathml.js"></script>
+<script src="data/widget.js"></script>
+<script src="data/creator.js"></script>
+<script src="data/creator-media.js"></script>
+<script src="data/changelog.js"></script>
 <script src="assets/app.js"></script>
 <script>
 CD.initTheme();
-document.getElementById('legend').innerHTML = CD.legend(['both','chat','creator']);
-function put(id, txt){ var e=document.getElementById(id); if(e) e.textContent=txt; }
-function cnt(items, st){ return items.filter(function(i){return i.status===st;}).length; }
-CD.loadJSON('data/markdown.json',true).then(function(d){ put('n-md-both', cnt(d.items,'both')+_t(' 兩邊都能用')); put('n-md-creator', cnt(d.items,'creator')+_t(' 只有角色介面')); }).catch(function(){});
-CD.loadJSON('data/animate.json',true).then(function(d){ var n=0; d.categories.forEach(function(c){n+=c.items.length;}); put('n-anim', n+_t(' 個動畫')); }).catch(function(){});
-CD.loadJSON('data/html-tags.json',true).then(function(d){ put('n-tag-both', cnt(d.items,'both')+_t(' 兩邊都能用')); put('n-tag-chat', cnt(d.items,'chat')+_t(' 只有聊天室')); put('n-tag-creator', cnt(d.items,'creator')+_t(' 只有角色介面')); }).catch(function(){});
-Promise.all([CD.loadJSON('data/tailwind.json',true),CD.loadJSON('data/tailwind-hover.json',true).catch(function(){return {items:[]};}),CD.loadJSON('data/tailwind-variants.json',true).catch(function(){return {variants:{}};})]).then(function(r){ var v=0; ['sm','md','lg','xl','max-lg','max-md','max-sm','light','dark','group-hover','active','first-letter'].forEach(function(k){ v+=((r[2].variants||{})[k]||[]).length; }); put('n-tw', (r[0].items.length+r[1].items.length+v)+_t(' 個類別')); }).catch(function(){});
-CD.loadJSON('data/css-props.json',true).then(function(d){ put('n-css-both', cnt(d.items,'both')+_t(' 個屬性')); }).catch(function(){});
-CD.loadJSON('data/svg.json',true).then(function(d){ put('n-svg', d.items.filter(function(i){return i.status!=='deny'&&i.kind!=='attr';}).length+_t(' 個標籤')); }).catch(function(){});
-CD.loadJSON('data/mathml.json',true).then(function(d){ put('n-math', d.items.filter(function(i){return i.status!=='deny'&&i.kind!=='attr';}).length+_t(' 個標籤')); }).catch(function(){});
+// 選位置：展開那一組，收起其他；網址 #chat 這類可以直接打開
+(function () {
+  var ids = ['char', 'chat', 'widget', 'creator'], q = function (s) { return document.querySelector(s); };
+  function sync() { ids.forEach(function (i) { q('.pk[data-p="' + i + '"]').classList.toggle('on', q('#p-' + i).open); q('.pk[data-p="' + i + '"]').setAttribute('aria-expanded', q('#p-' + i).open); }); }
+  function open(id, jump) {
+    ids.forEach(function (i) { q('#p-' + i).open = i === id; });
+    if (jump) q('#p-' + id).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  ids.forEach(function (i) {
+    q('#p-' + i).addEventListener('toggle', sync);
+    q('.pk[data-p="' + i + '"]').addEventListener('click', function () {
+      var was = q('#p-' + i).open; open(was ? '' : i, !was);
+      history.replaceState(null, '', location.pathname + location.search + (was ? '' : '#' + i));
+    });
+  });
+  var h = location.hash.slice(1); if (ids.indexOf(h) >= 0) open(h); sync();
+})();
+// 各卡片的數量
+(function () {
+  var D = function (k) { return CD.loadJSON('data/' + k + '.json', true); };
+  function put(k, n, unit) { document.querySelectorAll('[data-n="' + k + '"]').forEach(function (e) { e.textContent = n + _t(unit); }); }
+  function cnt(items, sts) { return items.filter(function (i) { return sts.indexOf(i.status) >= 0; }).length; }
+  function tags(d) { return d.tags.reduce(function (s, t) { return s + t.tags.length; }, 0); }
+  D('markdown').then(function (d) { put('md-char', cnt(d.items, ['both', 'creator']), ' 種寫法'); put('md-chat', cnt(d.items, ['both']), ' 種寫法'); });
+  D('html-tags').then(function (d) { put('tag-char', cnt(d.items, ['both', 'creator']), ' 個標籤'); put('tag-chat', cnt(d.items, ['both', 'chat']), ' 個標籤'); });
+  D('widget').then(function (d) { put('tag-widget', tags(d), ' 個標籤'); });
+  D('creator').then(function (d) { put('tag-creator', tags(d), ' 個標籤'); });
+  D('creator-media').then(function (d) { put('media-creator', d.tags.length, ' 種寫法'); });
+  D('svg').then(function (d) { put('svg-chat', d.items.filter(function (i) { return i.status !== 'deny' && i.kind !== 'attr'; }).length, ' 個標籤'); });
+  D('mathml').then(function (d) { put('math-chat', d.items.filter(function (i) { return i.status !== 'deny' && i.kind !== 'attr'; }).length, ' 個標籤'); });
+  D('animate').then(function (d) { var n = 0; d.categories.forEach(function (c) { n += c.items.length; }); ['char', 'chat', 'widget', 'creator'].forEach(function (p) { put('an-' + p, n, ' 個動畫'); }); });
+  D('css-props').then(function (d) { var n = cnt(d.items, ['both']); ['char', 'chat', 'widget', 'creator'].forEach(function (p) { put('css-' + p, n, ' 個屬性'); }); });
+  Promise.all([D('tailwind'), D('tailwind-hover').catch(function () { return { items: [] }; }), D('tailwind-variants').catch(function () { return { variants: {} }; })]).then(function (r) {
+    var v = 0; ['sm', 'md', 'lg', 'xl', 'max-lg', 'max-md', 'max-sm', 'light', 'dark', 'group-hover', 'active', 'first-letter'].forEach(function (k) { v += ((r[2].variants || {})[k] || []).length; });
+    ['char', 'chat', 'widget'].forEach(function (p) { put('tw-' + p, r[0].items.length + r[1].items.length + v, ' 個類別'); });
+  });
+})();
 </script>
 </body>
 </html>

@@ -34,9 +34,21 @@
 <main class="main" id="main"><div class="empty">載入中…</div></main>
 
 <script src="data/animate.js"></script>
+<script src="data/changelog.js"></script>
 <script src="assets/app.js"></script>
 <script>
 CD.initTheme();
+// 創作者介面：動畫 class 會被刪掉，改給 style 寫法
+var ST = CD.at === 'creator';
+var UT = { 'animate__slow': '2s', 'animate__slower': '3s', 'animate__fast': '.8s', 'animate__faster': '.5s', 'animate__infinite': '1s infinite' };
+function utStyle(c) { var m; if (UT[c]) return UT[c]; if ((m = /delay-(\d)s/.exec(c))) return '1s ' + m[1] + 's'; if ((m = /repeat-(\d)/.exec(c))) return '1s ' + m[1]; return '1s'; }
+function stCode(name, t, text) { return '<span style="display: inline-block; animation: ' + name + ' ' + t + '">' + text + '</span>'; }
+CD.placeNote({
+  creator: [_t('<strong>怎麼用：</strong>動畫寫在 style 裡，例如 <code>style="animation: bounce 1s infinite"</code>。'), _t('想要一直播、變快變慢、晚點開始，看最下面的「調整動畫的方式」。')],
+  char: [_t('<strong>怎麼用：</strong>把想動的文字包在 <code>&lt;span class="animate__animated animate__動畫名"&gt;</code> 裡，也可以寫在 style 裡：<code>style="animation: bounce 1s infinite"</code>。'), _t('想要一直播、變快變慢、晚點開始，看最下面的「調整動畫的方式」。')],
+  chat: [_t('<strong>怎麼用：</strong>把想動的文字包在 <code>&lt;span class="animate__animated animate__動畫名"&gt;</code> 裡，也可以寫在 style 裡：<code>style="animation: bounce 1s infinite"</code>。'), _t('想要一直播、變快變慢、晚點開始，看最下面的「調整動畫的方式」。')],
+  widget: [_t('<strong>怎麼用：</strong>把想動的文字包在 <code>&lt;span class="animate__animated animate__動畫名"&gt;</code> 裡，也可以寫在 style 裡：<code>style="animation: bounce 1s infinite"</code>。'), _t('想要一直播、變快變慢、晚點開始，看最下面的「調整動畫的方式」。')]
+});
 CD.loadJSON('data/animate.json').then(function (d) {
   var html = '', sections = [];
   d.categories.forEach(function (c) {
@@ -44,24 +56,25 @@ CD.loadJSON('data/animate.json').then(function (d) {
     html += '<section class="cat" id="cat-' + c.id + '" style="--c:var(--accent-' + c.accent + ');--cbg:var(--accent-' + c.accent + '-bg)"><h2>' + CD.esc(c.name) + ' <span class="sub">' + CD.esc(c.en) + '</span><span class="n">' + c.items.length + '</span></h2><div class="grid">';
     c.items.forEach(function (it) {
       var full = 'animate__animated animate__' + it.cls + (it.extra ? ' ' + it.extra : '');
-      var code = '<span class="animate__animated animate__' + it.cls + '">' + it.sample + '</span>';
+      var code = ST ? stCode(it.cls, '1s', it.sample) : '<span class="animate__animated animate__' + it.cls + '">' + it.sample + '</span>';
       html += '<div class="card bycat" data-status="both" data-search="' + CD.esc(it.cls + ' ' + it.name + ' ' + it.desc) + '">'
         + '<div class="head"><div class="name">' + CD.esc(it.cls) + '<span class="zh">' + CD.esc(it.name) + '</span></div></div>'
         + '<div class="desc">' + CD.esc(it.desc) + '</div>'
         + '<div class="preview anim tinted"><span class="' + full + '">' + CD.esc(it.sample) + '</span></div>'
-        + CD.codeBlock(code, { word: 'animate__' + it.cls }) + '</div>';
+        + CD.codeBlock(code, { word: ST ? it.cls : 'animate__' + it.cls }) + '</div>';
     });
     html += '</div></section>';
   });
   // 工具類別
+  if (ST) d.utilities = d.utilities.filter(function (g) { return g.items[0].cls !== 'animate__animated'; });
   sections.push({ id: 'util', name: _t('調整動畫的方式'), count: d.utilities.reduce(function (n, g) { return n + g.items.length; }, 0), color: 'var(--text-2)' });
   html += _t('<section class="cat util" id="cat-util" style="--c:var(--text-2)"><h2>調整動畫的方式 <span class="sub">和動畫名稱一起加上去就有效</span></h2>');
   d.utilities.forEach(function (g) {
     html += '<div class="subcat"><h3>' + CD.esc(g.group) + '</h3><div class="grid">';
     g.items.forEach(function (u) {
       html += '<div class="card bycat" data-status="both" data-search="' + CD.esc(u.cls + ' ' + u.name + ' ' + u.desc) + '">'
-        + '<div class="head"><div class="name">' + CD.esc(u.cls) + '<span class="zh">' + CD.esc(u.name) + '</span></div></div>'
-        + '<div class="desc">' + CD.esc(u.desc) + '</div>' + CD.codeBlock(u.cls === 'animate__animated' ? _t('<span class="animate__animated animate__bounce">文字</span>') : '<span class="animate__animated animate__bounce ' + u.cls + _t('">文字</span>'), { word: u.cls }) + '</div>';
+        + '<div class="head"><div class="name">' + CD.esc(ST ? utStyle(u.cls) : u.cls) + '<span class="zh">' + CD.esc(u.name) + '</span></div></div>'
+        + '<div class="desc">' + CD.esc(u.desc) + '</div>' + CD.codeBlock(ST ? stCode('bounce', utStyle(u.cls), _t('文字')) : u.cls === 'animate__animated' ? _t('<span class="animate__animated animate__bounce">文字</span>') : '<span class="animate__animated animate__bounce ' + u.cls + _t('">文字</span>'), { word: ST ? utStyle(u.cls).split(' ') : u.cls }) + '</div>';
     });
     html += '</div></div>';
   });

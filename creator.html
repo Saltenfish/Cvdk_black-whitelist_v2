@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>創作者介面 — CaveDuck 白名單</title>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/i18n.js"></script>
+<style>
+/* 預覽照創作者頁的樣子（依 2026-12-25 實際量到的樣式） */
+.wpv{position:relative;overflow:hidden;font-size:14px;line-height:1.625;padding:.6rem .8rem;display:block;text-align:left}
+.wpv p{margin:0 0 16px}.wpv p:last-child{margin-bottom:0}
+.wpv h1,.wpv h2,.wpv h3,.wpv h4,.wpv h5,.wpv h6{font-weight:600;line-height:1.25;margin:14px 0 10px}
+.wpv h1{font-size:28px;margin-top:0;padding-bottom:8px;border-bottom:1px solid var(--text-3)}.wpv h3{font-size:17.5px}.wpv h6{font-size:11.9px;color:var(--text-2)}
+.wpv ul,.wpv ol{padding-left:28px;margin:0}.wpv ul{list-style:disc}.wpv ol{list-style:decimal}
+.wpv blockquote{margin:0;padding:0 14px;border-left:3px solid var(--text-3);color:var(--text-2)}
+.wpv table{border-collapse:collapse}.wpv th,.wpv td{border:1px solid var(--text-3);padding:6px 13px}.wpv th{font-weight:600;text-align:center}
+.wpv b,.wpv strong{font-weight:600}.wpv em,.wpv i{font-style:italic}
+.wpv hr{height:3.5px;border:0;background:var(--text-3);margin:14px 0}
+.wpv code,.wpv pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.9px}
+.wpv code{background:rgba(125,125,125,.2);padding:2px 5px;border-radius:5px}.wpv pre{background:var(--bg-3);padding:12px;border-radius:6px;white-space:pre;margin:0}
+.wpv a{color:var(--creator)}.wpv img{max-width:100%}
+.tagnames{display:flex;flex-wrap:wrap;gap:4px}
+.tagnames code{font-size:12.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:5px;padding:1px 7px}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid var(--card-border);color:var(--text-2);text-decoration:none}
+.links a:hover{color:var(--text);border-color:var(--c)}
+.subh{font-size:13px;color:var(--text-2);margin:.8rem 0 .4rem;font-weight:700}
+.note code{font-size:12px}
+</style>
+</head>
+<body data-at="creator">
+<header class="top">
+  <a class="back" href="index.html">← 回首頁</a>
+  <h1><span class="ico">🏷️</span> HTML 標籤</h1>
+  <button class="theme-btn" id="themeToggle" aria-label="切換主題"></button>
+</header>
+<div class="tools">
+  <div class="row">
+    <label class="search">🔍 <input id="q" type="search" placeholder="搜尋標籤或說明，例如「圖片」「表格」「url」"></label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="row"><span class="lbl">分類</span><div class="catnav" id="catnav"></div></div>
+</div>
+<div class="note" style="flex-direction:column;align-items:flex-start;gap:.35rem">
+  <span>寫在個人簡介或貼文的 HTML 分頁。</span>
+  <span>個人簡介上限 10,000 字；貼文標題上限 100 字，內容上限 2,000 字。</span>
+</div>
+<main class="main" id="main"><div class="empty">載入中…</div></main>
+
+<script src="data/creator.js"></script>
+<script src="data/changelog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+CD.initTheme();
+CD.loadJSON('data/creator.json').then(function (d) {
+  CD.tagPage(d, [
+    _t('<div class="subh">標籤（不在上面清單裡的都會刪，這裡列常見的）</div>'),
+    _t('<div class="subh">屬性（這裡列常見的）</div>'),
+    _t('<div class="subh">style 裡會被刪掉的寫法</div>')
+  ]);
+});
+</script>
+</body>
+</html>

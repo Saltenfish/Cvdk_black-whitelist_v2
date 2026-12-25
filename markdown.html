@@ -70,12 +70,20 @@
 <main class="main" id="main" style="padding-top:.4rem"><div class="empty">載入中…</div></main>
 
 <script src="data/markdown.js"></script>
+<script src="data/changelog.js"></script>
 <script src="assets/app.js"></script>
 <script>
 CD.initTheme();
 document.getElementById('legend').innerHTML = CD.legend(['both', 'creator', 'none']) + _t('<span style="margin-left:1rem;white-space:normal">右上角 ✓ 已實測　◌ 依平台程式推定（滑鼠移上去看細節）</span>');
 CD.loadJSON('data/markdown.json').then(function (d) {
-  var html = '', sections = [];
+  var html = '', sections = [], AT = CD.at === 'char' || CD.at === 'chat' ? CD.at : '';
+  if (AT) {
+    document.getElementById('legend').remove();
+    d.items = d.items.map(function (i) {
+      if (i.status === 'both' || i.status === 'none' || (AT === 'char' && i.status === 'creator')) return i;
+      var o = {}; for (var k in i) o[k] = i[k]; o.status = 'none'; o.group = 'none'; return o;
+    });
+  }
   d.groups.forEach(function (g) {
     var list = d.items.filter(function (i) { return i.group === g.id; });
     if (!list.length) return;
@@ -86,7 +94,7 @@ CD.loadJSON('data/markdown.json').then(function (d) {
     list.forEach(function (it) {
       var vf = it.verified === 'yes' ? '✓' : it.verified === 'part' ? '✓' : '◌';
       html += '<div class="card md" id="md-' + it.id + '" data-status="' + it.status + '" data-search="' + CD.esc(it.name + ' ' + it.desc + ' ' + it.src) + '">'
-        + '<div class="head"><div class="name">' + CD.esc(it.name) + '</div>' + CD.statusBadge(it.status) + '<span class="vf ' + it.verified + '" title="' + CD.esc(it.note) + '">' + vf + '</span></div>'
+        + '<div class="head"><div class="name">' + CD.esc(it.name) + '</div>' + (AT && it.status !== 'none' ? '' : CD.statusBadge(it.status)) + '<span class="vf ' + it.verified + '" title="' + CD.esc(it.note) + '">' + vf + '</span></div>'
         + '<div class="desc">' + CD.esc(it.desc) + '</div>'
         + CD.codeBlock(it.src, { any: it.key })
         + '<div class="mdprev">' + it.html + '</div>'
