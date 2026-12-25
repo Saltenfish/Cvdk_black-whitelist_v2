@@ -780,7 +780,8 @@ if (window._t && _t.page) _t.page(document.body);
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var back = document.createElement('div');
   back.className = 'cdn-back';
-  back.innerHTML = '<div class="cdn-box" role="dialog" aria-modal="true" aria-labelledby="cdn-title">'
+  back.innerHTML = '<div class="cdn-box' + (NOTICE.greet ? ' xmas' : '') + '" role="dialog" aria-modal="true" aria-labelledby="cdn-title">'
+    + (NOTICE.greet ? '<div class="x-lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="cdn-greet">' + esc(tr(NOTICE.greet)) + '</div>' : '')
     + '<div class="cdn-hd"><h2 id="cdn-title">' + esc(tr('更新內容')) + '</h2><span>' + esc(NOTICE.date) + '</span></div>'
     + NEWS.map(function (n) {
       return '<p>' + esc(tr(n.intro)) + '</p><ul>' + n.items.map(function (it) {
@@ -789,6 +790,10 @@ if (window._t && _t.page) _t.page(document.body);
       }).join('') + '</ul>';
     }).join('')
     + '<button type="button" class="cdn-close">' + esc(tr('關閉')) + '</button></div>';
+  // 祝賀的裝飾樣式在 xmas.css，首頁以外的頁面跳公告時才載入
+  if (NOTICE.greet && !document.querySelector('link[href="assets/xmas.css"]')) {
+    var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'assets/xmas.css'; document.head.appendChild(lk);
+  }
   document.body.appendChild(back);
   function close() { document.removeEventListener('keydown', onKey); back.remove(); }
   function onKey(e) { if (e.key === 'Escape') close(); }
